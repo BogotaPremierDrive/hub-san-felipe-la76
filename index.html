@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Un buen café, carros con historia y estilo propio en la 76 · BDP + Eminencia + Origen y Alquimia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <style>
+    :root {
+      --bg: #131912;
+      --surface: #1B231A;
+      --card: #222C20;
+      --olive: #263224;
+      --border: rgba(200,162,78,0.26);
+      --gold: #C8A24E;
+      --gold-l: #E8D5A0;
+      --wood: #8E603B;
+      --cream: #F4EFE6;
+      --muted: #B6AFA0;
+      --ok: #66B56A;
+      --warn: #D4A359;
+      --bad: #DF5D4B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--cream);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(19,25,18,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px;
+    }
+    .brand { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; color: var(--cream); text-decoration: none; }
+    .brand span { color: var(--gold); }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; font-weight: 600; transition: color .2s; }
+    .nav-links a:hover { color: var(--gold-l); }
+
+    .hero {
+      padding: 64px 0 42px;
+      background: radial-gradient(circle at 18% 12%, rgba(200,162,78,0.12), transparent 45%),
+                  radial-gradient(circle at 82% 88%, rgba(56,74,52,0.38), transparent 48%);
+    }
+    .eyebrow {
+      display: inline-block; font-size: 0.72rem; letter-spacing: 2.2px; text-transform: uppercase;
+      color: var(--gold); font-weight: 800; margin-bottom: 12px;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif; font-size: clamp(2.1rem, 4vw, 3.4rem); line-height: 1.08; margin-bottom: 16px;
+    }
+    .lead { color: #DDD6C7; font-size: 1.05rem; max-width: 780px; margin-bottom: 28px; }
+    .hero-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-top: 24px; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+    .stat .k { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.4px; color: var(--muted); font-weight: 700; }
+    .stat .v { font-size: 1.45rem; font-weight: 800; color: var(--gold-l); margin-top: 4px; }
+
+    section { padding: 54px 0; border-top: 1px solid rgba(200,162,78,0.14); }
+    h2.sec-title { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 8px; }
+    .sec-sub { color: var(--muted); margin-bottom: 28px; max-width: 780px; }
+
+    .video-box {
+      background: #0D110C; border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    video { width: 100%; display: block; aspect-ratio: 16 / 9; background: #000; }
+
+    .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    @media (max-width: 860px) { .gallery { grid-template-columns: 1fr; } }
+    .g-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+      transition: transform .2s ease;
+    }
+    .g-card:hover { transform: translateY(-3px); }
+    .g-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; cursor: zoom-in; }
+    .g-card .cap { padding: 14px 16px; }
+    .g-card h3 { font-size: 1rem; margin-bottom: 4px; color: var(--cream); }
+    .g-card p { font-size: 0.85rem; color: var(--muted); }
+    .g-card.full { grid-column: 1 / -1; }
+    .g-card.full img { aspect-ratio: auto; max-height: 760px; object-fit: contain; background: #141A13; }
+
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 760px) { .compare { grid-template-columns: 1fr; } }
+    .cmp-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .cmp-card img { width: 100%; height: 340px; object-fit: cover; display: block; }
+    .cmp-tag { padding: 10px 16px; font-size: 0.78rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--gold-l); }
+
+    /* Interactive Filters & Table */
+    .filters {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 18px;
+    }
+    .filters label { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 5px; font-weight: 700; }
+    .filters select {
+      width: 100%; background: var(--card); color: var(--cream); border: 1px solid rgba(200,162,78,0.3);
+      border-radius: 8px; padding: 8px 10px; font-family: inherit; font-size: 0.85rem;
+    }
+    .summary-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 18px;
+    }
+    .s-pill { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+    .s-pill .k { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.9px; }
+    .s-pill .v { font-size: 1.25rem; font-weight: 800; margin-top: 2px; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); max-height: 490px; overflow-y: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    thead th {
+      position: sticky; top: 0; background: #1E281D; z-index: 2;
+      padding: 11px 10px; text-align: left; font-size: 0.72rem; letter-spacing: 0.8px; text-transform: uppercase; color: var(--gold-l);
+      border-bottom: 1px solid var(--border);
+    }
+    tbody td { padding: 9px 10px; border-bottom: 1px solid rgba(244,239,230,0.06); white-space: nowrap; }
+    tbody tr:hover { background: rgba(200,162,78,0.06); }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .badge { padding: 3px 9px; border-radius: 99px; font-size: 0.68rem; font-weight: 800; display: inline-block; }
+    .b-ok { background: rgba(102,181,106,0.2); color: #8CE090; border: 1px solid rgba(102,181,106,0.45); }
+    .b-warn { background: rgba(212,163,89,0.2); color: #F0C982; border: 1px solid rgba(212,163,89,0.45); }
+    .b-bad { background: rgba(223,93,75,0.2); color: #FFAEA3; border: 1px solid rgba(223,93,75,0.45); }
+
+    .blind-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .blind-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+    .blind-card .n { font-size: 0.7rem; color: var(--gold); font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 4px; }
+    .blind-card h3 { font-size: 1.04rem; margin-bottom: 6px; }
+    .blind-card p { font-size: 0.96rem; color: #DDD6C8; line-height: 1.55; }
+
+    .reject-box {
+      background: rgba(223,93,75,0.1); border: 1px solid rgba(223,93,75,0.45); border-radius: 14px; padding: 22px 24px;
+    }
+    .reject-box h3 { color: #FFAEA3; font-size: 1.2rem; margin-bottom: 10px; }
+    .reject-box ul { padding-left: 20px; display: grid; gap: 10px; color: #F4E0DC; font-size: 0.98rem; line-height: 1.5; }
+
+    /* Interactive Sector Map */
+    .map-shell {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 18px; box-shadow: 0 22px 54px rgba(0,0,0,0.38); margin-bottom: 22px;
+    }
+    .map-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .map-pill {
+      background: var(--card); color: var(--cream); border: 1px solid rgba(200,162,78,0.28);
+      border-radius: 99px; padding: 8px 14px; font-size: 0.88rem; font-weight: 700;
+      cursor: pointer; font-family: inherit; transition: all .18s ease;
+    }
+    .map-pill:hover { border-color: var(--gold); color: var(--gold-l); }
+    .map-pill.active { background: var(--gold); color: #121710; border-color: var(--gold); }
+    .map-grid {
+      display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; align-items: stretch;
+    }
+    @media (max-width: 960px) { .map-grid { grid-template-columns: 1fr; } }
+    .map-canvas-wrap {
+      position: relative; border-radius: 14px; overflow: hidden;
+      border: 1px solid rgba(200,162,78,0.3); background: #10160F; min-height: 460px;
+    }
+    .map-canvas { width: 100%; height: 480px; z-index: 1; background: #111711; }
+    @media (max-width: 640px) { .map-canvas { height: 370px; } .map-canvas-wrap { min-height: 370px; } }
+    .map-fallback {
+      position: relative; width: 100%; height: 100%; min-height: 460px;
+      display: flex; flex-direction: column; background: #141A13; padding: 12px; gap: 10px;
+    }
+    .map-fallback img { width: 100%; flex: 1; min-height: 0; max-height: 430px; object-fit: contain; display: block; border-radius: 10px; }
+    .map-fallback-note {
+      background: rgba(16,22,15,0.94); border: 1px solid rgba(200,162,78,0.45);
+      border-radius: 10px; padding: 8px 12px; font-size: 0.85rem; color: var(--gold-l);
+      flex-shrink: 0;
+    }
+    .map-side { display: flex; flex-direction: column; gap: 12px; }
+    .map-detail-card {
+      background: linear-gradient(160deg, #1E281C 0%, #161E15 100%);
+      border: 1px solid rgba(200,162,78,0.34); border-radius: 14px; padding: 18px 20px;
+    }
+    .map-detail-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 99px;
+      font-size: 0.78rem; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase;
+      margin-bottom: 10px; background: rgba(200,162,78,0.16); color: var(--gold-l);
+      border: 1px solid rgba(200,162,78,0.35);
+    }
+    .map-detail-card h3 { font-family: 'Playfair Display', serif; font-size: 1.38rem; line-height: 1.2; margin-bottom: 6px; color: var(--cream); }
+    .map-detail-meta { font-size: 0.94rem; font-weight: 700; color: var(--gold-l); margin-bottom: 10px; }
+    .map-detail-card p { font-size: 1rem; line-height: 1.52; color: #E2DACB; margin-bottom: 12px; }
+    .map-detail-tip {
+      background: rgba(38,50,36,0.7); border-left: 3px solid var(--gold); border-radius: 8px;
+      padding: 9px 12px; font-size: 0.92rem; color: #EDE6D7; margin-bottom: 14px;
+    }
+    .map-gmaps-btn {
+      display: inline-flex; align-items: center; gap: 8px; background: var(--gold); color: #121710;
+      font-weight: 800; font-size: 0.92rem; padding: 10px 16px; border-radius: 10px;
+      text-decoration: none; transition: opacity .15s;
+    }
+    .map-gmaps-btn:hover { opacity: 0.9; }
+    .map-pin-list {
+      display: grid; gap: 6px; max-height: 205px; overflow-y: auto; padding-right: 4px;
+    }
+    .map-list-item {
+      width: 100%; text-align: left; background: var(--card); color: var(--cream);
+      border: 1px solid rgba(200,162,78,0.16); border-radius: 10px; padding: 9px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      cursor: pointer; font-family: inherit; font-size: 0.92rem; font-weight: 600;
+    }
+    .map-list-item:hover, .map-list-item.active { border-color: var(--gold); background: rgba(200,162,78,0.14); }
+    .map-list-item span.dist { font-size: 0.82rem; color: var(--gold-l); white-space: nowrap; font-weight: 700; }
+    .custom-pin-dot {
+      width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+      font-size: 16px; color: #fff; border: 2.5px solid #F4EFE6;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.55); transition: transform .18s ease;
+    }
+    .custom-pin-dot.home { width: 42px; height: 42px; font-size: 20px; border-color: #E8D5A0; box-shadow: 0 0 0 6px rgba(200,162,78,0.28), 0 6px 18px rgba(0,0,0,0.65); }
+    .leaflet-popup-content-wrapper { background: #1B231A; color: #F4EFE6; border: 1px solid rgba(200,162,78,0.45); border-radius: 12px; }
+    .leaflet-popup-tip { background: #1B231A; }
+    .leaflet-popup-content { margin: 11px 14px; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 0.92rem; line-height: 1.4; }
+
+    /* Concise Sector Cards */
+    .sector-simple-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+    @media (max-width: 1024px) { .sector-simple-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .sector-simple-grid { grid-template-columns: 1fr; } }
+    .sec-quick-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+    }
+    .sec-quick-card h3 { font-size: 1.05rem; color: var(--gold-l); margin-bottom: 6px; }
+    .sec-quick-card p { font-size: 1rem; color: #E2DACB; line-height: 1.48; }
+
+    /* Everyday Viability Simulation */
+    .simple-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+    @media (max-width: 860px) { .simple-grid { grid-template-columns: 1fr; } }
+    .simple-card {
+      background: linear-gradient(165deg, var(--surface), var(--card));
+      border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px;
+    }
+    .simple-card .tag {
+      display: inline-block; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.8px;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 8px;
+    }
+    .simple-card h3 { font-family: 'Playfair Display', serif; font-size: 1.32rem; margin-bottom: 8px; color: var(--cream); }
+    .simple-card p { font-size: 1rem; line-height: 1.55; color: #E3DBCC; }
+
+    .calc-box {
+      background: var(--surface); border: 1px solid rgba(200,162,78,0.38); border-radius: 18px;
+      padding: 24px; margin-bottom: 22px; box-shadow: 0 22px 54px rgba(0,0,0,0.36);
+    }
+    .calc-head { margin-bottom: 18px; }
+    .calc-head h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--cream); margin-bottom: 4px; }
+    .calc-head p { font-size: 0.98rem; color: var(--muted); }
+    .calc-controls { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 20px; }
+    @media (max-width: 860px) { .calc-controls { grid-template-columns: 1fr; } }
+    .calc-group label {
+      display: block; font-size: 0.86rem; font-weight: 800; color: var(--gold-l); margin-bottom: 8px;
+    }
+    .seg-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .seg-btn {
+      flex: 1 1 auto; min-width: 96px; background: var(--card); color: var(--cream);
+      border: 1px solid rgba(200,162,78,0.25); border-radius: 11px; padding: 10px 12px;
+      font-size: 0.9rem; font-weight: 700; cursor: pointer; font-family: inherit; transition: all .16s;
+      text-align: center;
+    }
+    .seg-btn small { display: block; font-weight: 500; font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .seg-btn.active { background: var(--gold); color: #121710; border-color: var(--gold); }
+    .seg-btn.active small { color: #2A2416; }
+
+    .calc-result {
+      border-radius: 16px; padding: 20px 22px; border: 1px solid var(--border);
+      background: #141B13; transition: border-color .2s;
+    }
+    .calc-result.ok { border-color: rgba(102,181,106,0.65); background: rgba(45,86,47,0.22); }
+    .calc-result.warn { border-color: rgba(212,163,89,0.65); background: rgba(112,84,36,0.22); }
+    .calc-result.bad { border-color: rgba(223,93,75,0.65); background: rgba(120,42,33,0.22); }
+    .calc-verdict-row {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      margin-bottom: 14px;
+    }
+    .calc-verdict-title { font-size: 1.45rem; font-weight: 800; }
+    .calc-esc-id { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .calc-kpis {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px;
+    }
+    @media (max-width: 820px) { .calc-kpis { grid-template-columns: repeat(2, 1fr); } }
+    .calc-kpi {
+      background: rgba(16,22,15,0.75); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px; padding: 13px 14px;
+    }
+    .calc-kpi .k { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    .calc-kpi .v { font-size: 1.38rem; font-weight: 800; color: var(--cream); }
+    .calc-explain { font-size: 1.02rem; line-height: 1.5; color: #EFE9DD; }
+
+    /* Collapsible Technical Drawer */
+    details.tech-drawer {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+    }
+    details.tech-drawer > summary {
+      list-style: none; cursor: pointer; padding: 15px 20px; font-weight: 700; font-size: 0.96rem;
+      color: var(--gold-l); display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      user-select: none; background: rgba(200,162,78,0.06);
+    }
+    details.tech-drawer > summary::-webkit-details-marker { display: none; }
+    details.tech-drawer > summary::after { content: 'Abrir ▾'; font-size: 0.84rem; color: var(--muted); font-weight: 600; }
+    details.tech-drawer[open] > summary::after { content: 'Ocultar ▴'; }
+    details.tech-drawer > .drawer-body { padding: 20px; border-top: 1px solid var(--border); }
+
+    .story-flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+    @media (max-width: 860px) { .story-flow { grid-template-columns: 1fr; } }
+    .story-card {
+      background: linear-gradient(160deg, var(--surface) 0%, var(--card) 100%);
+      border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px;
+    }
+    .story-card .step { font-size: 0.7rem; letter-spacing: 1.8px; text-transform: uppercase; color: var(--gold); font-weight: 800; margin-bottom: 6px; }
+    .story-card h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; margin-bottom: 8px; color: var(--cream); }
+    .story-card p { font-size: 0.9rem; color: #DDD6C7; line-height: 1.6; }
+    .impact-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
+    @media (max-width: 860px) { .impact-strip { grid-template-columns: 1fr; } }
+    .impact-box { background: rgba(38,50,36,0.55); border-left: 3px solid var(--gold); border-radius: 10px; padding: 16px 18px; }
+    .impact-box h4 { font-size: 0.92rem; color: var(--gold-l); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.8px; }
+    .impact-box p { font-size: 0.86rem; color: #DDD6C7; }
+    .sector-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 22px; }
+    @media (max-width: 860px) { .sector-grid { grid-template-columns: 1fr; } }
+    .sec-info-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+    .sec-info-card h3 { font-size: 1rem; color: var(--gold-l); margin-bottom: 6px; }
+    .sec-info-card p, .sec-info-card li { font-size: 0.87rem; color: #D8D1C2; line-height: 1.55; }
+    .sec-info-card ul { padding-left: 18px; margin-top: 6px; display: grid; gap: 4px; }
+    .pov-viewer {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 24px;
+      box-shadow: 0 22px 54px rgba(0,0,0,0.4);
+    }
+    .pov-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 16px; background: #1A2319; border-bottom: 1px solid var(--border); }
+    .pov-tab {
+      background: var(--card); color: var(--muted); border: 1px solid rgba(200,162,78,0.22); border-radius: 8px;
+      padding: 8px 12px; font-size: 0.78rem; font-weight: 700; cursor: pointer; font-family: inherit; transition: all .2s;
+    }
+    .pov-tab.active, .pov-tab:hover { background: var(--gold); color: #141A13; border-color: var(--gold); }
+    .pov-stage { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0C100B; }
+    .pov-stage img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.65s cubic-bezier(.22,.61,.36,1), transform-origin 0.65s ease;
+    }
+    .pov-hud {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      padding: 16px 20px; background: #182017; border-top: 1px solid var(--border);
+    }
+    .pov-hud h3 { font-size: 1.04rem; color: var(--gold-l); margin-bottom: 3px; }
+    .pov-hud p { font-size: 0.87rem; color: #DDD6C7; max-width: 780px; }
+    .pov-nav-btns { display: flex; gap: 8px; }
+    .pov-btn {
+      background: var(--card); color: var(--cream); border: 1px solid rgba(200,162,78,0.35); border-radius: 8px;
+      padding: 8px 14px; font-size: 0.8rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .pov-btn:hover { background: var(--gold); color: #141A13; }
+    footer { text-align: center; padding: 36px 0 48px; color: var(--muted); font-size: 0.8rem; border-top: 1px solid rgba(200,162,78,0.14); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a href="#top" class="brand">BDP · Eminencia · <span>Origen &amp; Alquimia</span></a>
+      <nav class="nav-links">
+        <a href="#historia">Historia</a>
+        <a href="#sector">Mapa y Sector</a>
+        <a href="#video">Video</a>
+        <a href="#antes-despues">Antes / Después</a>
+        <a href="#planos">Planos</a>
+        <a href="#renders">Renders</a>
+        <a href="#simulacion">Las Cuentas</a>
+        <a href="app_movil.html" style="color:var(--gold-l);border:1px solid rgba(200,162,78,0.45);padding:5px 11px;border-radius:99px;">📱 App Celular</a>
+        <a href="#riesgos">Puntos Ciegos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div class="wrap">
+        <span class="eyebrow">Calle 76 # 20C-08 (con 22) · San Felipe, Bogotá · 125 m²</span>
+        <h1>Donde un buen café te recibe, los carros tienen historia y el estilo se vive sin afán</h1>
+        <p class="lead">
+          Así se siente cruzar la puerta de esta casa compartida entre <strong>Origen y Alquimia</strong>, <strong>BDP</strong> y <strong>Eminencia Barber Shop</strong>: una esquina pensada para conversar, cuidar cada detalle y darle nueva vida a la 76 con 22. Además, abajo conservamos intacto todo el diagnóstico del local (video <code>20261219_182019.mp4</code>), las comparativas y la simulación de <strong>144 escenarios + 5.000 trayectorias Monte Carlo</strong>.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px;">
+          <a href="app_movil.html" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#D4AE5E,#B48C3A);color:#121811;font-weight:800;font-size:0.95rem;padding:12px 20px;border-radius:12px;text-decoration:none;box-shadow:0 8px 24px rgba(200,162,78,0.28);">📱 Abrir App Celular (Paso a Paso)</a>
+          <a href="modelo_3d_pov.html" style="display:inline-flex;align-items:center;gap:8px;background:var(--surface);color:var(--gold-l);border:1px solid rgba(200,162,78,0.45);font-weight:700;font-size:0.95rem;padding:12px 20px;border-radius:12px;text-decoration:none;">🧭 Explorar Modelo 3D Mejorado</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><div class="k">Área Total Est.</div><div class="v">125.0 m²</div></div>
+          <div class="stat"><div class="k">Arriendo Base</div><div class="v">$4.5M / mes</div></div>
+          <div class="stat"><div class="k">Cuentas sanas (de 144)</div><div class="v" id="hero-solid">18 / 144</div></div>
+          <div class="stat"><div class="k">Prob. cerrar Año 1 ganando</div><div class="v" id="hero-mc">47.9%</div></div>
+          <div class="stat"><div class="k">Caja segura recomendada</div><div class="v" id="hero-p90">$70.0M</div></div>
+        </div>
+      </div>
+    </div>
+
+    <section id="historia">
+      <div class="wrap">
+        <h2 class="sec-title">Una misma casa, tres historias que se encuentran</h2>
+        <p class="sec-sub">Imagina que vienes caminando por la 76 o frenas en el semáforo. La reja se abre, las plantas te dan la bienvenida y el olor a café recién molido te invita a entrar sin afán.</p>
+
+        <div class="story-flow">
+          <div class="story-card">
+            <div class="step">01 · Te recibe a mano derecha</div>
+            <h3>Origen y Alquimia</h3>
+            <p>Lo primero que ves es una barra curva en <strong>semicírculo con tapa de mármol negro</strong> y una base de <strong>planos seriados en madera</strong> que lleva nuestro nombre. Aquí el café de especialidad se prepara frente a ti en distintos métodos —V60, Chemex, prensa— junto a bolsas de origen, cacao puro y una repisa de <strong>vasos y termos personalizables</strong> hechos para acompañarte en la calle o en carretera.</p>
+          </div>
+          <div class="story-card">
+            <div class="step">02 · A la izquierda, en tres tiempos</div>
+            <h3>BDP (Vehículos con Historia)</h3>
+            <p>Mientras sostienes tu taza, la nave izquierda cuenta en vivo cómo trabaja <strong>BDP</strong> con <strong>tres carros alineados uno detrás del otro</strong>: el primero posa bajo luces en su <strong>toma de fotos</strong> para narrar su historia real; el segundo brilla <strong>listo para una entrega especial</strong> que se celebra con café; y el tercero, al fondo bajo la luz natural, recibe su <strong>alistamiento final</strong> al detalle.</p>
+          </div>
+          <div class="story-card">
+            <div class="step">03 · En el centro y al fondo</div>
+            <h3>Eminencia Barber Shop &amp; Oficina en Cristal</h3>
+            <p>En medio de la casa, tras <strong>paredes de cristal</strong>, late <strong>Eminencia Barber Shop</strong>: cortes creativos, rituales de <strong>limpieza de vapor</strong> y una <strong>vitrina de vidrio elegante</strong> con tenis seleccionados, ropa urbana y joyería. Y justo detrás de la barbería, la <strong>oficina con paredes en cristal</strong> permite conversar y cerrar cada negocio de frente, en un lugar transparente de principio a fin.</p>
+          </div>
+        </div>
+
+        <div class="impact-strip">
+          <div class="impact-box">
+            <h4>🎨 Aporte Cultural</h4>
+            <p>Nos sumamos a la movida artística de San Felipe y a <strong>Open San Felipe</strong> no solo como un local más, sino como una vitrina viva donde el diseño en madera, los cortes de autor, la moda urbana y los carros clásicos dialogan con las galerías vecinas.</p>
+          </div>
+          <div class="impact-box">
+            <h4>🚗 Aporte Automotriz</h4>
+            <p>A tres cuadras del 7 de Agosto y Alcázares cambiamos el guion de la compraventa fría tradicional: <strong>BDP</strong> convierte cada vehículo en una historia transparente, cuidada en tres etapas visibles y acompañada de café de origen y respeto por el comprador.</p>
+          </div>
+          <div class="impact-box">
+            <h4>🤝 Aporte Social</h4>
+            <p>El espacio funciona en economía colaborativa y reserva espacio para <strong>al menos una feria mensual de emprendimientos seleccionados</strong>, incluyendo cupos solidarios para artesanos, productores de origen y proyectos comunitarios que necesitan vitrina real en Bogotá.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sector">
+      <div class="wrap">
+        <h2 class="sec-title">Dónde estamos: Calle 76 con 22 (San Felipe)</h2>
+        <p class="sec-sub" style="font-size:1.05rem;">Toca cualquier pin en el mapa para ver qué queda cerca de <strong>Calle 76 # 20C-08</strong>: parqueaderos, TransMilenio, galerías de arte, talleres aliados y competencia.</p>
+
+        <div class="map-shell">
+          <div class="map-filters" id="map-filters">
+            <button type="button" class="map-pill active" data-cat="ALL">Todos (11)</button>
+            <button type="button" class="map-pill" data-cat="home">📍 Nuestra Casa</button>
+            <button type="button" class="map-pill" data-cat="parking">🅿️ Parqueo y TM</button>
+            <button type="button" class="map-pill" data-cat="art">🎨 Arte y Ferias</button>
+            <button type="button" class="map-pill" data-cat="auto">🔧 Aliados 7 de Agosto</button>
+            <button type="button" class="map-pill" data-cat="comp">🏁 Competencia</button>
+          </div>
+
+          <div class="map-grid">
+            <div class="map-canvas-wrap">
+              <div id="sector-map" class="map-canvas" aria-label="Mapa interactivo del sector Calle 76 con 22 en San Felipe, Bogotá"></div>
+            </div>
+            <div class="map-side">
+              <div class="map-detail-card" id="map-detail"></div>
+              <div class="map-pin-list" id="map-pin-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sector-simple-grid">
+          <div class="sec-quick-card">
+            <h3>🎨 Arte a dos cuadras</h3>
+            <p>Más de 80 galerías y Open San Felipe llenan el barrio de gente los fines de semana.</p>
+          </div>
+          <div class="sec-quick-card">
+            <h3>🔧 Aliados a 5 minutos</h3>
+            <p>Talleres, detailing y peritaje del 7 de Agosto sin pagar bodega propia.</p>
+          </div>
+          <div class="sec-quick-card">
+            <h3>🅿️ Parqueo resuelto</h3>
+            <p>Parque Fácil a 60 m, cupos pagos en vía y lotes de apoyo para ferias.</p>
+          </div>
+          <div class="sec-quick-card">
+            <h3>🚇 Acceso fácil</h3>
+            <p>TransMilenio Calle 76 a 3 minutos a pie y conexión rápida con la Av. Cra 24.</p>
+          </div>
+        </div>
+
+        <details class="tech-drawer">
+          <summary>📐 Ver plano esquemático original del sector (URB-01)</summary>
+          <div class="drawer-body">
+            <div class="g-card full">
+              <img src="img/15_mapa_sector_competencia_parqueaderos.png" alt="Mapa esquemático URB-01 del sector Calle 76 con 22, competencia, entorno cultural, automotriz, accesos y parqueaderos auxiliares" />
+              <div class="cap"><h3>URB-01 · Esquema de Sector, Competencia, Accesos y Parqueaderos</h3><p>Lámina original conservada como respaldo visual de la distribución en radio de 300 m.</p></div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="video">
+      <div class="wrap">
+        <h2 class="sec-title">Recorrido POV en 3 Dimensiones (1080p · 30 fps · Modelo Real 125 m²)</h2>
+        <p class="sec-sub">Video renderizado directamente desde nuestro <strong>modelo 3D a escala métrica exacta (8.20 × 15.25 × 2.60 m)</strong> con la losa plana real, vigas, columnas <strong>C1 y C2</strong>, los 3 vehículos en línea de <strong>BDP</strong>, la barra semicircular en mármol negro y planos seriados de <strong>Origen &amp; Alquimia</strong>, <strong>Eminencia Barber Shop</strong> en cristal con vapor y vitrina, y la oficina en cristal al fondo. Incluye minimapa en vivo de la planta.</p>
+        <div class="video-box" style="margin-bottom:22px;">
+          <video controls preload="metadata" poster="img/pov3d_01_fachada_portico.jpg">
+            <source src="video/recorrido_pov_3d_san_felipe.mp4" type="video/mp4" />
+          </video>
+        </div>
+
+        <div class="pov-viewer" style="margin-bottom:28px;">
+          <div class="pov-hud" style="border-top:none;border-bottom:1px solid var(--border);">
+            <div>
+              <h3>🧭 Explorador 3D Interactivo en Tiempo Real (Offline · WASD + Mouse 360°)</h3>
+              <p>Pausa el recorrido guiado, salta entre las 8 estaciones o activa <strong>Explorar Libre</strong> para caminar por todo el local a la altura de tus ojos (1.65 m).</p>
+            </div>
+            <div class="pov-nav-btns">
+              <a href="modelo_3d_pov.html" target="_blank" class="pov-btn" style="text-decoration:none;display:inline-flex;align-items:center;">Abrir en pantalla completa ↗</a>
+            </div>
+          </div>
+          <div style="aspect-ratio:16/9;background:#0C100B;">
+            <iframe src="modelo_3d_pov.html" loading="lazy" title="Modelo 3D interactivo POV San Felipe" style="width:100%;height:100%;border:0;display:block;"></iframe>
+          </div>
+        </div>
+
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--gold-l);margin-bottom:8px;">Video Conceptual Complementario (Renders Fotorrealistas Corregidos)</h3>
+        <div class="video-box">
+          <video controls preload="metadata" poster="img/pov_02_umbral_portico_entrada.jpg">
+            <source src="video/concepto_hub_san_felipe.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <section id="antes-despues">
+      <div class="wrap">
+        <h2 class="sec-title">Mapeo Superficial Real &amp; Comparativa Antes / Después</h2>
+        <p class="sec-sub">Se eliminaron los renders anteriores que alteraban la altura del techo y las columnas. Todo ahora respeta fielmente los pisos 2 y 3, la losa plana de ~2.60 m, el pórtico en gres rojo, el terrazo gris y los muros ciegos.</p>
+
+        <div class="g-card full" style="margin-bottom:22px;">
+          <img src="img/mapeo_superficial_estructural.png" alt="Mapeo superficial y estructural real sobre los 4 fotogramas del video de visita" />
+          <div class="cap"><h3>EST-01 · Mapeo Superficial Real (Losa Plana ~2.60 m · Columnas C1–C2 · Muros Ciegos)</h3><p>Referencia geométrica usada para corregir la maqueta 3D, el plano 2D y todas las vistas en 1.ª persona.</p></div>
+        </div>
+
+        <div class="compare" style="margin-bottom:20px;">
+          <div class="cmp-card"><div class="cmp-tag">Antes · Fachada Real Calle 76 # 20C-08</div><img src="img/real_fachada_calle76.jpg" alt="Fachada real actual Calle 76 # 20C-08" style="height:400px;object-fit:cover;" /></div>
+          <div class="cmp-card"><div class="cmp-tag">Después · POV Paso 1 (Techo Plano y Friso Oliva)</div><img src="img/pov_01_anden_fachada_calle76.jpg" alt="Fachada corregida en 1.ª persona con techo plano real" style="height:400px;object-fit:cover;" /></div>
+        </div>
+        <div class="compare" style="margin-bottom:20px;">
+          <div class="cmp-card"><div class="cmp-tag">Antes · Umbral Real (Losa Plana + C1/C2)</div><img src="img/real_acceso.jpg" alt="Estado actual del umbral real" /></div>
+          <div class="cmp-card"><div class="cmp-tag">Después · POV Paso 2 (3 Vehículos BDP + C1/C2 Reales)</div><img src="img/pov_02_umbral_portico_entrada.jpg" alt="Umbral corregido con techo plano y 3 vehículos en línea" /></div>
+        </div>
+        <div class="compare">
+          <div class="cmp-card"><div class="cmp-tag">Antes · Mano Derecha Real (Tablero Eléctrico)</div><img src="img/real_nave_derecha.jpg" alt="Estado actual nave derecha y tablero" /></div>
+          <div class="cmp-card"><div class="cmp-tag">Después · POV Paso 3 (Barra Semicircular Mármol Negro)</div><img src="img/pov_03_mano_derecha_cafe_semicirculo.jpg" alt="Barra semicircular corregida con techo plano real" /></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="planos">
+      <div class="wrap">
+        <h2 class="sec-title">Planos Arquitectónicos (2D Técnico &amp; Maqueta 3D Corregida)</h2>
+        <p class="sec-sub">Eje real de vigas planas sobre <strong>C1</strong> y <strong>C2</strong>, franja posterior plana horizontal (~2.60 m), ruta numerada del recorrido en 1.ª persona (<strong>①→⑥</strong>) y nueva distribución de las 3 marcas.</p>
+        <div class="gallery">
+          <div class="g-card full">
+            <img src="img/06_plano_arquitectonico_2d.png" alt="Plano arquitectónico 2D actualizado con vigas planas y ruta POV 1 a 6" />
+            <div class="cap"><h3>ARQ-01 · Planta Arquitectónica 2D Actualizada (8.20 m × 15.25 m · 125 m²)</h3><p>Carril continuo BDP (52 m² · 3 carros), Origen &amp; Alquimia en semicírculo (18 m²), Eminencia Barber Shop en cristal con vapor y vitrina (21 m²), Oficina en cristal + baño compacto (14 m²) y Pórtico (20 m²). Incluye marcadores del recorrido en 1.ª persona ①→⑥.</p></div>
+          </div>
+          <div class="g-card full">
+            <img src="img/maqueta_3d_estructura_real.jpg" alt="Maqueta 3D en corte horizontal a 2.60 m de altura" />
+            <div class="cap"><h3>ARQ-02 · Maqueta 3D Corregida (Corte Horizontal a Altura Real ~2.60 m)</h3><p>Sin techos inclinados ni ventanas falsas: los 3 autos uno detrás del otro a la izquierda, barra semicircular de mármol negro y madera, Eminencia Barber Shop en cristal con vitrina y vapor, y oficina en cristal al fondo.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="renders">
+      <div class="wrap">
+        <h2 class="sec-title">Recorrido Interactivo en 1.ª Persona (Paso ① a ⑥)</h2>
+        <p class="sec-sub">Camina por el espacio a la altura de tus ojos (1.65 m). Usa los botones o las flechas para recorrer cada punto con la estructura plana y las columnas reales.</p>
+
+        <div class="pov-viewer">
+          <div class="pov-tabs" id="pov-tabs"></div>
+          <div class="pov-stage">
+            <img id="pov-img" src="img/pov_01_anden_fachada_calle76.jpg" alt="Recorrido en primera persona" />
+          </div>
+          <div class="pov-hud">
+            <div>
+              <h3 id="pov-title">① Andén Calle 76 · Llegada</h3>
+              <p id="pov-desc"></p>
+            </div>
+            <div class="pov-nav-btns">
+              <button type="button" class="pov-btn" id="pov-prev">← Paso anterior</button>
+              <button type="button" class="pov-btn" id="pov-next">Siguiente paso →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery">
+          <div class="g-card">
+            <img src="img/pov_01_anden_fachada_calle76.jpg" alt="POV 1: Andén Calle 76" />
+            <div class="cap"><h3>POV ① · Andén Calle 76 # 20C-08</h3><p>Pisos 2 y 3 reales intactos arriba, friso verde oliva con listones de madera y visual clara hacia la losa plana interior.</p></div>
+          </div>
+          <div class="g-card">
+            <img src="img/pov_02_umbral_portico_entrada.jpg" alt="POV 2: Umbral del pórtico" />
+            <div class="cap"><h3>POV ② · Umbral del Pórtico</h3><p>Vigas planas reales, columnas C1–C2, los 3 carros de BDP en fila y barra curva al frente derecho.</p></div>
+          </div>
+          <div class="g-card">
+            <img src="img/pov_03_mano_derecha_cafe_semicirculo.jpg" alt="POV 3: Barra Origen y Alquimia" />
+            <div class="cap"><h3>POV ③ · Origen &amp; Alquimia (A mano derecha)</h3><p>Semicírculo en mármol negro y planos seriados de madera, métodos de preparación, vasos y termos personalizables.</p></div>
+          </div>
+          <div class="g-card">
+            <img src="img/pov_04_pasillo_central_3_carros_y_vitrina.jpg" alt="POV 4: Pasillo central, vitrina Eminencia y oficina al fondo" />
+            <div class="cap"><h3>POV ④–⑥ · Pasillo Central, Vitrina Eminencia &amp; Oficina en Cristal</h3><p>Cielo raso 100% plano bajo C2, 3 autos BDP a la izquierda, vitrina de tenis/ropa urbana/joyería + vapor a la derecha y oficina en cristal al fondo.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulacion">
+      <div class="wrap">
+        <h2 class="sec-title">Las cuentas en lenguaje cotidiano: ¿Cuándo es buen negocio?</h2>
+        <p class="sec-sub" style="font-size:1.05rem;">Probamos <strong>144 escenarios reales</strong> y <strong>5.000 simulaciones</strong>. Sin enredos ni fórmulas raras, esto es lo que importa saber antes de firmar el contrato.</p>
+
+        <div class="simple-grid">
+          <div class="simple-card">
+            <span class="tag">01 · La regla de oro</span>
+            <h3>En equipo sí cuadra</h3>
+            <p>Si entras <strong>solo</strong> a pagar el local, el riesgo se dispara. Con el café y la barbería aportando su parte fija cada mes, solo necesitas vender <strong>1 a 2 carros al mes</strong> para cubrir gastos y respirar.</p>
+          </div>
+          <div class="simple-card">
+            <span class="tag">02 · Tu colchón de plata</span>
+            <h3>Ten entre $62M y $70M</h3>
+            <p>Con $38M casi siempre te quedas sin caja (91% de riesgo). Con $50M todavía hay susto si los primeros meses van lentos (56%). Con <strong>$62M a $70M</strong> aguantas el arranque con tranquilidad.</p>
+          </div>
+          <div class="simple-card">
+            <span class="tag">03 · Dónde está la plata</span>
+            <h3>Cada carro extra pesa oro</h3>
+            <p>Un carro más al mes mueve unos <strong>$45.7M al año</strong> en tu bolsillo. Tu tiempo vale más cerrando ventas y contando historias que haciendo aseo o atendiendo la barra.</p>
+          </div>
+        </div>
+
+        <div class="calc-box">
+          <div class="calc-head">
+            <h3>Calculadora en 3 clics: prueba tu propio escenario</h3>
+            <p>Toca las opciones y mira de inmediato si te deja ganancia cada mes o si te toca poner plata de tu bolsillo (calculado con obra austera y 45 días de gracia: $28M).</p>
+          </div>
+
+          <div class="calc-controls">
+            <div class="calc-group">
+              <label>1. ¿Quiénes entran en la casa?</label>
+              <div class="seg-btns" id="calc-ally">
+                <button type="button" class="seg-btn active" data-val="2A">Café + Barbería<small>Equipo completo</small></button>
+                <button type="button" class="seg-btn" data-val="1A">Solo 1 aliado<small>Vacancia parcial</small></button>
+                <button type="button" class="seg-btn" data-val="0A">Tú solo<small>Sin subarriendo</small></button>
+              </div>
+            </div>
+            <div class="calc-group">
+              <label>2. ¿Cuántos carros vendes al mes?</label>
+              <div class="seg-btns" id="calc-cars">
+                <button type="button" class="seg-btn" data-val="0">0<small>Sin ventas</small></button>
+                <button type="button" class="seg-btn" data-val="1">1 carro<small>Arranque lento</small></button>
+                <button type="button" class="seg-btn active" data-val="2.5">2 a 3<small>Ritmo real</small></button>
+                <button type="button" class="seg-btn" data-val="4.5">4 a 5<small>Ritmo fuerte</small></button>
+              </div>
+            </div>
+            <div class="calc-group">
+              <label>3. ¿Cómo están los gastos del mes?</label>
+              <div class="seg-btns" id="calc-cost">
+                <button type="button" class="seg-btn active" data-val="BASE">Controlados<small>$8.80M / mes</small></button>
+                <button type="button" class="seg-btn" data-val="REAL">Con IVA y extras<small>$10.45M / mes</small></button>
+              </div>
+            </div>
+            <div class="calc-group">
+              <label>4. (Opcional) Comisión libre por carro</label>
+              <div class="seg-btns" id="calc-comm">
+                <button type="button" class="seg-btn" data-val="LOW">Baja (2.2%)<small>~$1.21M c/u</small></button>
+                <button type="button" class="seg-btn active" data-val="MID">Normal (3.2%)<small>~$1.92M c/u</small></button>
+                <button type="button" class="seg-btn" data-val="HIGH">Buena (3.65%)<small>~$2.37M c/u</small></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-result" id="calc-result">
+            <div class="calc-verdict-row">
+              <div class="calc-verdict-title" id="calc-verdict">Calculando…</div>
+              <div class="calc-esc-id" id="calc-esc-id"></div>
+            </div>
+            <div class="calc-kpis">
+              <div class="calc-kpi"><div class="k">Te queda cada mes</div><div class="v" id="calc-monthly">—</div></div>
+              <div class="calc-kpi"><div class="k">Balance del Año 1</div><div class="v" id="calc-year1">—</div></div>
+              <div class="calc-kpi"><div class="k">Colchón extra para aguantar</div><div class="v" id="calc-cushion">—</div></div>
+              <div class="calc-kpi"><div class="k">Recuperas los $28M en</div><div class="v" id="calc-payback">—</div></div>
+            </div>
+            <p class="calc-explain" id="calc-explain"></p>
+          </div>
+        </div>
+
+        <details class="tech-drawer">
+          <summary>📊 Ver estudio técnico completo (gráfica Monte Carlo, 144 escenarios, filtros y Excel CSV)</summary>
+          <div class="drawer-body">
+            <div class="g-card full" style="margin-bottom:24px;">
+              <img src="img/07_simulacion_viabilidad_144.png" alt="Dashboard de simulación 144 escenarios y Monte Carlo" />
+              <div class="cap"><h3>Lámina FIN-01 · Resumen Estadístico, Abanico de Caja y Sensibilidad Tornado</h3><p>También disponible como archivo <a href="simulacion_144_escenarios.csv" style="color:var(--gold-l);">simulacion_144_escenarios.csv</a> para abrir en Excel.</p></div>
+            </div>
+
+            <div class="filters">
+              <div><label>Aliados</label><select id="f-ally"><option value="ALL">Todos (3)</option><option value="2A">2 Aliados (Café + Barbería)</option><option value="1A">1 Aliado / Vacancia</option><option value="0A">0 Aliados</option></select></div>
+              <div><label>Carros / Mes</label><select id="f-cars"><option value="ALL">Todos (4)</option><option value="0">0 carros/mes</option><option value="1">1.0 carro/mes</option><option value="2.5">2.5 carros/mes</option><option value="4.5">4.5 carros/mes</option></select></div>
+              <div><label>Comisión Neta</label><select id="f-comm"><option value="ALL">Todas (3)</option><option value="LOW">2.2% neto ($1.21M)</option><option value="MID">3.2% neto ($1.92M)</option><option value="HIGH">3.65% neto ($2.37M)</option></select></div>
+              <div><label>Costos Fijos</label><select id="f-cost"><option value="ALL">Todos (2)</option><option value="BASE">Base ($8.80M/mes)</option><option value="REAL">IVA + Sobrecostos ($10.45M)</option></select></div>
+              <div><label>Veredicto</label><select id="f-verd"><option value="ALL">Todos</option><option value="VIABLE SÓLIDO">Viable Sólido</option><option value="VIABLE FRÁGIL">Viable Frágil</option><option value="NO VIABLE / RECHAZAR">No Viable / Rechazar</option></select></div>
+            </div>
+
+            <div class="summary-strip" id="filter-summary"></div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th><th>Aliados</th><th class="num">Carros/m</th><th>Comisión</th>
+                    <th class="num">Costo/m</th><th class="num">CAPEX+Gracia</th>
+                    <th class="num">Flujo Mes Est.</th><th class="num">Año 1 (Rampa)</th>
+                    <th class="num">Colchón Req.</th><th class="num">Payback</th><th>Veredicto</th>
+                  </tr>
+                </thead>
+                <tbody id="scen-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="riesgos">
+      <div class="wrap">
+        <h2 class="sec-title">10 Puntos Ciegos Detectados &amp; Cuándo Rechazar la Oferta</h2>
+        <p class="sec-sub">Factores ocultos en el video real, en la operación legal en Bogotá y en la economía del modelo colaborativo.</p>
+        <div class="blind-grid" style="margin-bottom:28px;">
+          <div class="blind-card"><div class="n">Punto Ciego 01 · Local Real</div><h3>Calor, lluvia y ruido bajo la marquesina</h3><p>La cubierta translúcida del fondo genera efecto invernadero a mediodía y ruido fuerte en aguaceros de Bogotá, afectando reuniones de cierre y audio de reels.</p></div>
+          <div class="blind-card"><div class="n">Punto Ciego 02 · Seguros</div><h3>Custodia de vehículos de terceros adentro</h3><p>Un carro consignado de $65M dentro del local exige póliza Todo Riesgo / RC de taller-comercial ante robo, daño o incendio (no la cubre un seguro Pyme básico).</p></div>
+          <div class="blind-card"><div class="n">Punto Ciego 03 · Sanidad</div><h3>Choque cabello vs. alimentos</h3><p>La Secretaría de Salud exige separación física hermética y ventilación independiente entre barbería y manipulación de café. El vidrio templado hasta techo no es solo estética: es obligatorio.</p></div>
+          <div class="blind-card"><div class="n">Punto Ciego 04 · Movilidad</div><h3>Semáforo y parqueo en Calle 76</h3><p>El semáforo da visibilidad pero dificulta detenerse; clientes de barbería o compradores que lleguen en carro necesitan bahía o convenio de parqueadero a &lt;150 m.</p></div>
+          <div class="blind-card"><div class="n">Punto Ciego 05 · Medidores</div><h3>Acceso y servicios compartidos con 2.° piso</h3><p>El acceso superior en el pórtico debe tener independencia total de medidores de luz y agua para evitar cobros cruzados o conflictos de consumo con espresso y lavacabezas.</p></div>
+          <div class="blind-card"><div class="n">Punto Ciego 06 · Comisión</div><h3>Erosión real del 4% en consignación</h3><p>La comisión del 4% casi nunca queda limpia: entre descuentos de cierre, punta compartida con otro comisionista, lavado/peritaje y retención, el neto realista suele estar entre 2.2% y 3.2%.</p></div>
+          <div class="blind-card"><div class="n">Punto Ciego 07 · Impuestos</div><h3>IVA 19% en arriendo comercial</h3><p>Si el propietario factura IVA, los $4.5M pasan a $5.355M/mes (+$10.26M al año). Además suma ICA Bogotá, Sayco/Acinpro (música) y renovación Cámara de Comercio.</p></div>
+          <div class="blind-card"><div class="n">Punto Ciego 08 · Contratos</div><h3>Asimetría de salida (tú vs. aliados)</h3><p>Si firmas a 12 meses con póliza/codeudor y el barbero se va al mes 4 con 60 días de preaviso, el 100% del déficit cae sobre ti durante la vacancia.</p></div>
+          <div class="blind-card"><div class="n">Punto Ciego 09 · Uso de Suelo</div><h3>POT Chapinero / San Felipe</h3><p>Confirmar en SINUPOT / Curaduría que el predio permita simultáneamente comercio vecinal de alimentos, servicios personales (barbería) y oficina comercial automotriz.</p></div>
+          <div class="blind-card"><div class="n">Punto Ciego 10 · Foco</div><h3>Costo de oportunidad de tu tiempo</h3><p>En la simulación, cada carro extra vendido mueve <strong>$45.7M/año</strong> en el Tornado. Si terminas administrando aseo, café y barberos, dejas de vender carros y destruyes la rentabilidad.</p></div>
+        </div>
+
+        <div class="reject-box">
+          <h3>⛔ Cuándo RECHAZAR la oferta de este local (5 "Deal-Breakers" objetivos)</h3>
+          <ul>
+            <li><strong>No autorizan subarriendo por escrito:</strong> Sin cláusula expresa en el contrato principal, estás atrapado pagando 125 m² solo (92% de escenarios en pérdida).</li>
+            <li><strong>El arriendo real con IVA/administración supera $5.35M sin opción de rebaja:</strong> Sube el punto de equilibrio por encima de tu piso operativo seguro.</li>
+            <li><strong>No te dan mínimo 30–45 días de periodo de gracia para adecuaciones:</strong> Quemas $4.5M–$6.75M de caja muerta antes de abrir.</li>
+            <li><strong>Tu capital líquido total (obra + colchón) es menor a $50M COP:</strong> El Monte Carlo arroja <strong>55.7%</strong> de probabilidad de quiebra de caja antes del mes 12 (y <strong>91.4%</strong> con $38M).</li>
+            <li><strong>No tienes al menos 1 aliado firmado con intención seria (LOI) + pipeline real de 2+ carros/mes:</strong> Sin tracción automotriz previa, abrir el local multiplica tus costos fijos antes de validar la demanda.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Origen &amp; Alquimia · Propuesta Arquitectónica y Simulación de Viabilidad · San Felipe, Bogotá D.C. (Diciembre 2026)
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="scripts/sim_data.js"></script>
+  <script>
+    (function () {
+      const data = window.SIM_DATA;
+      if (!data) return;
+      const fmt = v => (v < 0 ? '-' : '') + '$' + (Math.abs(v) / 1e6).toFixed(2) + 'M';
+      document.getElementById('hero-solid').textContent = `${data.deterministic.counts.solid} / 144`;
+      document.getElementById('hero-mc').textContent = `${data.monteCarlo.year1PosPct}%`;
+      document.getElementById('hero-p90').textContent = fmt(data.monteCarlo.cashBurnPercentiles.p90);
+
+      /* ---------- INTERACTIVE LEAFLET SECTOR MAP ---------- */
+      const CAT_META = {
+        home:    { label: 'Nuestra Casa',        color: '#C8A24E', emoji: '🏠' },
+        parking: { label: 'Parqueo y TM',        color: '#4E8FB8', emoji: '🅿️' },
+        art:     { label: 'Arte y Ferias',       color: '#73A96A', emoji: '🎨' },
+        auto:    { label: 'Aliados 7 de Agosto', color: '#D48A45', emoji: '🔧' },
+        comp:    { label: 'Competencia',         color: '#C95D4D', emoji: '🏁' },
+      };
+
+      const PLACES = [
+        {
+          id: 'local', cat: 'home', name: 'Calle 76 # 20C-08 · La 76',
+          coords: [4.6651, -74.0625], dist: 'Punto cero', walk: 'Fachada sobre la 76',
+          desc: 'Aquí viven juntos Origen & Alquimia, BDP y Eminencia Barber Shop en 125 m² a la vista desde el semáforo.',
+          tip: 'Vitrina frontal con carril para 3 carros en línea y pórtico abierto para eventos.',
+        },
+        {
+          id: 'p1', cat: 'parking', name: 'P1 · Parque Fácil',
+          coords: [4.6649, -74.0618], dist: '~60 m', walk: '1 min a pie',
+          desc: 'Parqueadero cubierto sobre la misma Calle 76 (# 20-26). Ideal para clientes que llegan en carro a ver vehículos o a barbería.',
+          tip: 'Proponer convenio de 1.ª hora gratis para compradores de BDP y citas de Eminencia.',
+        },
+        {
+          id: 'p2', cat: 'parking', name: 'P2 · Parqueo Pago en Vía',
+          coords: [4.6643, -74.0628], dist: '~110 m', walk: '2 min a pie',
+          desc: 'Cupos regulados del Distrito en calles transversales, se pagan rápido desde el celular.',
+          tip: 'Perfecto para paradas cortas de quienes vienen por café de origen o termos.',
+        },
+        {
+          id: 'p3', cat: 'parking', name: 'P3 · Lotes Circuito San Felipe',
+          coords: [4.6634, -74.0633], dist: '~240 m', walk: '3–4 min a pie',
+          desc: 'Parqueaderos amplios cerca de la Cra 22 y Calle 74–75 para recibir más público en fin de semana.',
+          tip: 'Nuestro respaldo en sábados de feria mensual y Open San Felipe.',
+        },
+        {
+          id: 'tm', cat: 'parking', name: 'Estación TM Calle 76',
+          coords: [4.6646, -74.0608], dist: '~180 m', walk: '3 min a pie',
+          desc: 'Conexión directa por Troncal Caracas hacia el norte y el centro de Bogotá.',
+          tip: 'Excelente para atraer clientes sin carro y expositores de la feria mensual.',
+        },
+        {
+          id: 'casa_sf', cat: 'art', name: 'Casa San Felipe & Eje Cra 22',
+          coords: [4.6639, -74.0636], dist: '~170 m', walk: '2–3 min a pie',
+          desc: 'Corazón cultural del barrio sobre la Carrera 22. En Open San Felipe y ARTBO la calle se llena de visitantes.',
+          tip: 'Ubicación perfecta para invitar al público cultural a rematar con café y carros.',
+        },
+        {
+          id: 'galerias', cat: 'art', name: 'Galerías Beta / Visión / SGR',
+          coords: [4.6627, -74.0641], dist: '~310 m', walk: '4 min a pie',
+          desc: 'Más de 80 espacios creativos y galerías entre calles 72–76 y carreras 20–24.',
+          tip: 'Alianza natural para exposiciones conjuntas y contenido visual con BDP.',
+        },
+        {
+          id: 'talleres', cat: 'auto', name: 'Talleres y Detailing · 7 de Agosto',
+          coords: [4.6655, -74.0662], dist: '~410 m', walk: '5 min en carro',
+          desc: 'El clúster automotriz más grande de Bogotá: peritaje, latonería, repuestos y estética vehicular.',
+          tip: 'Usamos esta red como aliados externos para no cargar gastos fijos de taller propio.',
+        },
+        {
+          id: 'compraventas', cat: 'comp', name: 'Compraventas Tradicionales Cra 24',
+          coords: [4.6645, -74.0665], dist: '~450 m', walk: '5 min',
+          desc: 'Vitrinas frías de autos usados sobre la Av. Carrera 24 y Alcázares.',
+          tip: 'Nuestra ventaja: historias reales, entrega con café de especialidad y oficina en cristal.',
+        },
+        {
+          id: 'cafes_22', cat: 'comp', name: 'Cafés Internos Cra 22',
+          coords: [4.6631, -74.0635], dist: '~260 m', walk: '3 min a pie',
+          desc: 'Buenos cafés de especialidad, pero escondidos dentro del barrio y muy dependientes del fin de semana.',
+          tip: 'Origen & Alquimia gana visibilidad diaria sobre la principal + termos y cacao puro.',
+        },
+        {
+          id: 'barber_24', cat: 'comp', name: 'Bikers Barber Club · Cra 24',
+          coords: [4.6612, -74.0658], dist: '~540 m', walk: '6 min',
+          desc: 'Referencia cercana de barbería sobre la 24 y cadenas en Chapinero.',
+          tip: 'Eminencia se diferencia con cristal, limpieza de vapor y vitrina streetwear.',
+        },
+      ];
+
+      let activeCat = 'ALL';
+      let selectedPlaceId = 'local';
+      let map = null;
+      let markersById = {};
+
+      const mapContainer = document.getElementById('sector-map');
+      const detailEl = document.getElementById('map-detail');
+      const listEl = document.getElementById('map-pin-list');
+
+      function renderDetail(p) {
+        const meta = CAT_META[p.cat];
+        const gmUrl = `https://www.google.com/maps/search/?api=1&query=${p.coords[0]},${p.coords[1]}`;
+        detailEl.innerHTML = `
+          <span class="map-detail-badge" style="border-color:${meta.color};color:${meta.color};">${meta.emoji} ${meta.label}</span>
+          <h3>${p.name}</h3>
+          <div class="map-detail-meta">📏 ${p.dist} · ${p.walk}</div>
+          <p>${p.desc}</p>
+          <div class="map-detail-tip"><strong>Oportunidad:</strong> ${p.tip}</div>
+          <a class="map-gmaps-btn" href="${gmUrl}" target="_blank" rel="noopener">Cómo llegar en Google Maps ↗</a>
+        `;
+      }
+
+      function renderPinList(filtered) {
+        listEl.innerHTML = filtered.map(p => {
+          const meta = CAT_META[p.cat];
+          const act = p.id === selectedPlaceId ? ' active' : '';
+          return `<button type="button" class="map-list-item${act}" data-id="${p.id}">
+            <span>${meta.emoji} ${p.name}</span>
+            <span class="dist">${p.dist}</span>
+          </button>`;
+        }).join('');
+      }
+
+      function selectPlace(id, pan) {
+        const p = PLACES.find(x => x.id === id);
+        if (!p) return;
+        selectedPlaceId = id;
+        renderDetail(p);
+        listEl.querySelectorAll('.map-list-item').forEach(b => b.classList.toggle('active', b.dataset.id === id));
+        if (map && markersById[id]) {
+          if (pan) map.flyTo(p.coords, p.id === 'local' ? 16 : 17, { duration: 0.55 });
+          markersById[id].openPopup();
+        }
+      }
+
+      function initMap() {
+        if (typeof window.L === 'undefined') {
+          mapContainer.className = 'map-fallback';
+          mapContainer.innerHTML = `
+            <div class="map-fallback-note">📶 Vista offline del sector. Al abrir la página con internet se activa el mapa interactivo real.</div>
+            <img src="img/15_mapa_sector_competencia_parqueaderos.png" alt="Mapa del sector Calle 76 con 22 (modo offline)" />
+          `;
+          return;
+        }
+        map = window.L.map(mapContainer, { scrollWheelZoom: false }).setView([4.6644, -74.0635], 16);
+        window.L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+          attribution: '&copy; OpenStreetMap &copy; CARTO',
+          maxZoom: 19,
+        }).addTo(map);
+
+        window.L.circle([4.6651, -74.0625], {
+          radius: 300,
+          color: '#C8A24E',
+          weight: 1.5,
+          dashArray: '6 6',
+          fillColor: '#C8A24E',
+          fillOpacity: 0.06,
+        }).addTo(map);
+
+        PLACES.forEach(p => {
+          const meta = CAT_META[p.cat];
+          const isHome = p.id === 'local';
+          const icon = window.L.divIcon({
+            className: '',
+            html: `<div class="custom-pin-dot${isHome ? ' home' : ''}" style="background:${meta.color};">${meta.emoji}</div>`,
+            iconSize: isHome ? [42, 42] : [34, 34],
+            iconAnchor: isHome ? [21, 21] : [17, 17],
+            popupAnchor: [0, isHome ? -20 : -16],
+          });
+          const m = window.L.marker(p.coords, { icon, zIndexOffset: isHome ? 1000 : 100 })
+            .bindPopup(`<strong>${p.name}</strong><br><span style="color:#E8D5A0;">${p.dist} · ${p.walk}</span>`);
+          m.on('click', () => selectPlace(p.id, false));
+          m.addTo(map);
+          markersById[p.id] = m;
+        });
+      }
+
+      function applyMapFilter(cat) {
+        activeCat = cat;
+        const filtered = cat === 'ALL' ? PLACES : PLACES.filter(p => p.cat === cat);
+        if (map) {
+          PLACES.forEach(p => {
+            const visible = cat === 'ALL' || p.cat === cat || p.id === 'local';
+            const mk = markersById[p.id];
+            if (visible && !map.hasLayer(mk)) mk.addTo(map);
+            if (!visible && map.hasLayer(mk)) map.removeLayer(mk);
+          });
+          if (filtered.length > 1) {
+            const grp = window.L.featureGroup(filtered.map(p => markersById[p.id]));
+            map.fitBounds(grp.getBounds().pad(0.28), { maxZoom: 17 });
+          } else if (filtered.length === 1) {
+            map.flyTo(filtered[0].coords, 17, { duration: 0.45 });
+          }
+        }
+        renderPinList(filtered);
+        if (!filtered.some(p => p.id === selectedPlaceId) && filtered[0]) {
+          selectPlace(filtered[0].id, false);
+        } else {
+          selectPlace(selectedPlaceId, false);
+        }
+        document.querySelectorAll('#map-filters .map-pill').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+      }
+
+      document.getElementById('map-filters').addEventListener('click', e => {
+        const b = e.target.closest('.map-pill');
+        if (b) applyMapFilter(b.dataset.cat);
+      });
+      listEl.addEventListener('click', e => {
+        const b = e.target.closest('.map-list-item');
+        if (b) selectPlace(b.dataset.id, true);
+      });
+
+      initMap();
+      applyMapFilter('ALL');
+
+      /* ---------- EVERYDAY 3-CLICK VIABILITY CALCULATOR ---------- */
+      const calcState = { allyId: '2A', cars: '2.5', costId: 'BASE', commId: 'MID' };
+      function updateCalc() {
+        const row = data.scenarios.find(s =>
+          s.allyId === calcState.allyId &&
+          String(s.carsPerMonth) === calcState.cars &&
+          s.costId === calcState.costId &&
+          s.commId === calcState.commId &&
+          s.capexId === 'LEAN'
+        );
+        if (!row) return;
+        const box = document.getElementById('calc-result');
+        const verdEl = document.getElementById('calc-verdict');
+        let cls = 'bad', label = '🔴 Mejor no entrar así';
+        if (row.verdict === 'VIABLE SÓLIDO') { cls = 'ok'; label = '🟢 Sí vale la pena'; }
+        else if (row.verdict === 'VIABLE FRÁGIL') { cls = 'warn'; label = '🟡 Da, pero apretado'; }
+        box.className = 'calc-result ' + cls;
+        verdEl.textContent = label;
+        verdEl.style.color = cls === 'ok' ? '#8CE090' : cls === 'warn' ? '#F0C982' : '#FFAEA3';
+        document.getElementById('calc-esc-id').textContent = `Ref. ${row.id} · ${row.commPctLabel}`;
+        document.getElementById('calc-monthly').textContent = fmt(row.steadyNet);
+        document.getElementById('calc-monthly').style.color = row.steadyNet >= 0 ? '#8CE090' : '#FFAEA3';
+        document.getElementById('calc-year1').textContent = fmt(row.year1Net);
+        document.getElementById('calc-year1').style.color = row.year1Net >= 0 ? '#E8D5A0' : '#FFAEA3';
+        document.getElementById('calc-cushion').textContent = fmt(row.maxDeficit);
+        document.getElementById('calc-payback').textContent = row.paybackMonths ? `${row.paybackMonths} meses` : 'No se paga';
+
+        let why = '';
+        if (cls === 'ok') {
+          why = `Con ${row.allyShort.toLowerCase()} aportando fijo y vendiendo ${row.carsPerMonth} carros al mes, pagas todo y te sobran ${fmt(row.steadyNet)} mensuales. Recuperas la obra inicial en unos ${row.paybackMonths} meses.`;
+        } else if (cls === 'warn') {
+          why = `Sí te queda plata positiva (${fmt(row.steadyNet)} al mes), pero el margen es corto: si baja un mes la venta o aparece un imprevisto, se aprieta la caja. Guarda bien el colchón de ${fmt(row.maxDeficit)}.`;
+        } else {
+          why = `En este escenario faltan ${fmt(Math.abs(row.steadyNet))} cada mes para cubrir gastos. No abras así: necesitas sumar los 2 aliados, negociar el IVA o asegurar mínimo 2 a 3 carros al mes.`;
+        }
+        document.getElementById('calc-explain').textContent = why;
+      }
+
+      [['calc-ally', 'allyId'], ['calc-cars', 'cars'], ['calc-cost', 'costId'], ['calc-comm', 'commId']].forEach(([elId, key]) => {
+        const grp = document.getElementById(elId);
+        grp.addEventListener('click', e => {
+          const btn = e.target.closest('.seg-btn');
+          if (!btn) return;
+          calcState[key] = btn.dataset.val;
+          grp.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+          updateCalc();
+        });
+      });
+      updateCalc();
+
+      const els = ['f-ally', 'f-cars', 'f-comm', 'f-cost', 'f-verd'].map(id => document.getElementById(id));
+      function render() {
+        const [a, c, cm, co, v] = els.map(e => e.value);
+        const rows = data.scenarios.filter(s =>
+          (a === 'ALL' || s.allyId === a) &&
+          (c === 'ALL' || String(s.carsPerMonth) === c) &&
+          (cm === 'ALL' || s.commId === cm) &&
+          (co === 'ALL' || s.costId === co) &&
+          (v === 'ALL' || s.verdict === v)
+        );
+        const ok = rows.filter(r => r.verdict === 'VIABLE SÓLIDO').length;
+        const wr = rows.filter(r => r.verdict === 'VIABLE FRÁGIL').length;
+        const bd = rows.filter(r => r.verdict === 'NO VIABLE / RECHAZAR').length;
+        const avgY1 = rows.length ? rows.reduce((t, r) => t + r.year1Net, 0) / rows.length : 0;
+
+        document.getElementById('filter-summary').innerHTML = `
+          <div class="s-pill"><div class="k">Escenarios filtrados</div><div class="v">${rows.length} / 144</div></div>
+          <div class="s-pill"><div class="k">Viables Sólidos</div><div class="v" style="color:var(--ok);">${ok}</div></div>
+          <div class="s-pill"><div class="k">Viables Frágiles</div><div class="v" style="color:var(--warn);">${wr}</div></div>
+          <div class="s-pill"><div class="k">No Viables / Rechazar</div><div class="v" style="color:var(--bad);">${bd}</div></div>
+          <div class="s-pill"><div class="k">Flujo Año 1 Promedio</div><div class="v" style="color:${avgY1 >= 0 ? 'var(--gold-l)' : 'var(--bad)'};">${fmt(avgY1)}</div></div>
+        `;
+
+        document.getElementById('scen-tbody').innerHTML = rows.map(r => {
+          const cls = r.verdict === 'VIABLE SÓLIDO' ? 'b-ok' : r.verdict === 'VIABLE FRÁGIL' ? 'b-warn' : 'b-bad';
+          return `<tr>
+            <td style="font-weight:700;color:var(--gold-l);">${r.id}</td>
+            <td>${r.allyShort}</td>
+            <td class="num">${r.carsPerMonth.toFixed(1)}</td>
+            <td>${r.commPctLabel}</td>
+            <td class="num">${fmt(r.monthlyCost)}</td>
+            <td class="num">${fmt(r.initialInvestment)}</td>
+            <td class="num" style="color:${r.steadyNet >= 0 ? '#8CE090' : '#FFAEA3'};font-weight:700;">${fmt(r.steadyNet)}</td>
+            <td class="num" style="color:${r.year1Net >= 0 ? '#E8D5A0' : '#FFAEA3'};font-weight:700;">${fmt(r.year1Net)}</td>
+            <td class="num">${fmt(r.maxDeficit)}</td>
+            <td class="num">${r.paybackMonths ? r.paybackMonths + ' m' : 'Nunca'}</td>
+            <td><span class="badge ${cls}">${r.verdict}</span></td>
+          </tr>`;
+        }).join('');
+      }
+      els.forEach(e => e.addEventListener('change', render));
+      render();
+
+      // Interactive 1st-Person POV Viewer
+      const povSteps = [
+        {
+          label: '① Andén 76',
+          src: 'img/pov_01_anden_fachada_calle76.jpg',
+          origin: '50% 60%',
+          scale: 1,
+          title: '① Andén de Calle 76 # 20C-08 · Llegada en 1.ª persona',
+          desc: 'Ves intactos los pisos 2 y 3 en pañete gris. La reja negra se abre bajo el friso verde oliva y listones de nogal de ORIGEN & ALQUIMIA, revelando la losa plana real (~2.60 m), las columnas verdes y las dos naves.',
+        },
+        {
+          label: '② Umbral',
+          src: 'img/pov_02_umbral_portico_entrada.jpg',
+          origin: '50% 55%',
+          scale: 1,
+          title: '② Umbral del pórtico · Losa plana y 3 vehículos BDP',
+          desc: 'Cruzas la rejilla pluvial sobre gres rojo hacia el terrazo gris pulido. Arriba ves el techo 100% plano con vigas transversales apoyadas en C1 y C2. A la izquierda, los 3 vehículos uno detrás del otro; a la derecha, el café.',
+        },
+        {
+          label: '③ Café Semicírculo',
+          src: 'img/pov_03_mano_derecha_cafe_semicirculo.jpg',
+          origin: '60% 55%',
+          scale: 1,
+          title: '③ Mano derecha · Origen & Alquimia en mármol negro',
+          desc: 'Giras la mirada a la derecha junto a la columna C1. Te recibe el semicírculo de mármol negro sobre planos seriados de madera, con métodos expuestos (V60, Chemex, prensa, sifón), bolsas de origen, vasos y termos personalizables.',
+        },
+        {
+          label: '④ Eje Central',
+          src: 'img/pov_04_pasillo_central_3_carros_y_vitrina.jpg',
+          origin: '50% 52%',
+          scale: 1,
+          title: '④ Pasillo central · Carril BDP + Eminencia en cristal',
+          desc: 'Avanzas por el eje central bajo el cielo raso plano de concreto (~2.60 m). A tu izquierda desfilan los 3 momentos de BDP (foto, entrega especial y alistamiento final); a tu derecha inicia Eminencia Barber Shop.',
+        },
+        {
+          label: '⑤ Vitrina & Vapor',
+          src: 'img/pov_04_pasillo_central_3_carros_y_vitrina.jpg',
+          origin: '92% 62%',
+          scale: 1.55,
+          title: '⑤ Enfoque derecha · Vitrina streetwear, joyería y vapor',
+          desc: 'Al acercar la vista a Eminencia Barber Shop tras las paredes de cristal, destacan la vitrina iluminada con tenis, ropa urbana y joyería, los puestos en nogal/cuero y el vapor de limpieza junto a los espejos LED.',
+        },
+        {
+          label: '⑥ Fondo & Oficina',
+          src: 'img/pov_04_pasillo_central_3_carros_y_vitrina.jpg',
+          origin: '50% 50%',
+          scale: 1.48,
+          title: '⑥ Fondo en Columna C2 · Alistamiento #3 y oficina en cristal',
+          desc: 'Mirando hacia el muro trasero ciego bajo la losa plana, a la izquierda ves el 3.er vehículo de BDP en alistamiento final con su carro de detailing, y detrás de la barbería (pasada C2) la oficina ejecutiva con paredes en cristal.',
+        },
+      ];
+      let curPov = 0;
+      const tabsEl = document.getElementById('pov-tabs');
+      const povImg = document.getElementById('pov-img');
+      const povTitle = document.getElementById('pov-title');
+      const povDesc = document.getElementById('pov-desc');
+      tabsEl.innerHTML = povSteps.map((s, i) => `<button type="button" class="pov-tab${i === 0 ? ' active' : ''}" data-idx="${i}">${s.label}</button>`).join('');
+      function showPov(i) {
+        curPov = (i + povSteps.length) % povSteps.length;
+        const st = povSteps[curPov];
+        povImg.src = st.src;
+        povImg.style.transformOrigin = st.origin;
+        povImg.style.transform = `scale(${st.scale})`;
+        povTitle.textContent = st.title;
+        povDesc.textContent = st.desc;
+        tabsEl.querySelectorAll('.pov-tab').forEach((b, idx) => b.classList.toggle('active', idx === curPov));
+      }
+      tabsEl.addEventListener('click', e => {
+        const b = e.target.closest('.pov-tab');
+        if (b) showPov(Number(b.dataset.idx));
+      });
+      document.getElementById('pov-prev').addEventListener('click', () => showPov(curPov - 1));
+      document.getElementById('pov-next').addEventListener('click', () => showPov(curPov + 1));
+      showPov(0);
+    })();
+  </script>
+</body>
+</html>

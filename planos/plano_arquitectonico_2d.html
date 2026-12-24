@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Plano Arquitectónico 2D · Hub Origen y Alquimia · San Felipe</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px;
+      height: 1200px;
+      overflow: hidden;
+      background: #141A13;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+      color: #F4EFE6;
+    }
+    .sheet {
+      width: 1920px;
+      height: 1200px;
+      padding: 28px 34px;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(200,162,78,0.08), transparent 45%),
+        radial-gradient(circle at 88% 90%, rgba(56,74,52,0.28), transparent 45%),
+        #161D15;
+      border: 1px solid rgba(200,162,78,0.28);
+      display: grid;
+      grid-template-rows: 84px 1fr 48px;
+      gap: 14px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(200,162,78,0.35);
+      padding-bottom: 12px;
+    }
+    .brand-block h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #F4EFE6;
+      line-height: 1.05;
+    }
+    .brand-block .sub {
+      font-size: 13px;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: #C8A24E;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 12px;
+    }
+    .pill {
+      background: rgba(38,50,36,0.92);
+      border: 1px solid rgba(200,162,78,0.35);
+      padding: 8px 16px;
+      border-radius: 8px;
+      text-align: right;
+    }
+    .pill .k {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #B7B0A1;
+      display: block;
+    }
+    .pill .v {
+      font-size: 15px;
+      font-weight: 700;
+      color: #F4EFE6;
+    }
+    .main {
+      display: grid;
+      grid-template-columns: 1fr 410px;
+      gap: 20px;
+      min-height: 0;
+    }
+    .canvas-card {
+      background: #F4EFE6;
+      border-radius: 12px;
+      border: 2px solid rgba(200,162,78,0.45);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      box-shadow: inset 0 0 0 1px rgba(38,50,36,0.12);
+    }
+    .sheet-title-badge {
+      position: absolute;
+      top: 14px;
+      left: 18px;
+      background: #263224;
+      color: #F4EFE6;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+    .scale-badge {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      background: rgba(38,50,36,0.08);
+      border: 1px solid rgba(38,50,36,0.28);
+      color: #263224;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .panel {
+      background: rgba(30,40,29,0.92);
+      border: 1px solid rgba(200,162,78,0.28);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .panel h2 {
+      font-size: 11px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #C8A24E;
+      font-weight: 800;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(200,162,78,0.2);
+      padding-bottom: 6px;
+    }
+    table.areas {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    table.areas th, table.areas td {
+      padding: 5px 4px;
+      border-bottom: 1px solid rgba(244,239,230,0.09);
+      text-align: left;
+    }
+    table.areas td.num, table.areas th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    table.areas tr.total td {
+      border-top: 1px solid rgba(200,162,78,0.45);
+      border-bottom: none;
+      font-weight: 800;
+      color: #E8D5A0;
+      padding-top: 7px;
+    }
+    .swatches {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(20,26,19,0.6);
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(244,239,230,0.08);
+    }
+    .chip {
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      border: 1px solid rgba(255,255,255,0.25);
+      flex-shrink: 0;
+    }
+    .swatch .st { font-size: 11px; font-weight: 700; color: #F4EFE6; line-height: 1.15; }
+    .swatch .sd { font-size: 9.5px; color: #B7B0A1; }
+    .legend-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px 10px;
+      font-size: 11px;
+      color: #E2DCD0;
+    }
+    .leg-item { display: flex; align-items: center; gap: 7px; }
+    .leg-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+    .notes-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 11.2px;
+      line-height: 1.35;
+      color: #DDD6C8;
+    }
+    .notes-list li strong { color: #E8D5A0; }
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(200,162,78,0.25);
+      padding-top: 8px;
+      font-size: 11px;
+      color: #B7B0A1;
+      letter-spacing: 0.4px;
+    }
+    .footer strong { color: #E8D5A0; }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <!-- HEADER -->
+    <div class="header">
+      <div class="brand-block">
+        <div class="sub">Propuesta Arquitectónica · BDP · Eminencia Barber Shop · Origen &amp; Alquimia</div>
+        <h1>Hub San Felipe (Calle 76) — 3 Vehículos + Café + Barbería + Oficina</h1>
+      </div>
+      <div class="meta-pills">
+        <div class="pill"><span class="k">Área Total</span><span class="v">125.0 m²</span></div>
+        <div class="pill"><span class="k">Dimensiones Est.</span><span class="v">8.20 m × 15.25 m</span></div>
+        <div class="pill"><span class="k">Ubicación</span><span class="v">Chapinero, Bogotá</span></div>
+        <div class="pill"><span class="k">Lámina</span><span class="v">ARQ-01 · Planta 2D</span></div>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+      <!-- FLOORPLAN SVG -->
+      <div class="canvas-card">
+        <div class="sheet-title-badge">Planta de Distribución General · Nivel +0.00</div>
+        <div class="scale-badge">ESCALA GRÁFICA · 1 m = 72 px (aprox. según video)</div>
+
+        <!--
+          Coordinate system inside SVG viewBox="0 0 1380 940":
+          Horizontal orientation ( Calle 76 on LEFT -> Fondo Claraboya on RIGHT )
+          1 meter = 72 px
+          Total length = 15.25 m -> 15.25 * 72 = 1098 px (x: 150 to 1248)
+            Portico: 0.00 to 2.50 m (180 px) -> x: 150 to 330
+            Interior: 2.50 to 15.25 m (12.75 m = 918 px) -> x: 330 to 1248
+              Front zone (Cafe + Hero Car): 2.50 to 7.00 m (4.50 m = 324 px) -> x: 330 to 654
+              Mid zone (Barberia Glass Box + Hero Car tail/aisle): 7.00 to 12.00 m (5.00 m = 360 px) -> x: 654 to 1014
+              Rear zone (Lounge + Jardin Cenital + Bano): 12.00 to 15.25 m (3.25 m = 234 px) -> x: 1014 to 1248
+          Total width = 8.20 m -> 8.20 * 72 = 590.4 px (y: 165 to 755)
+            Central column axis at 4.10 m -> y: 460
+            Left/North Nave (top in plan): y: 165 to 460 (4.10 m) -> Hero Car + Lounge/Jardin + Bano/Bajante
+            Right/South Nave (bottom in plan): y: 460 to 755 (4.10 m) -> Acceso sup. (portico), Barra Cafe (tablero elec.), Barberia Vidrio, Jardin
+        -->
+        <svg viewBox="0 0 1380 940" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- Terrazzo floor subtle pattern -->
+            <pattern id="terrazzo" width="28" height="28" patternUnits="userSpaceOnUse">
+              <rect width="28" height="28" fill="#E3E1DA" />
+              <circle cx="5" cy="7" r="1.1" fill="#A9A59B" opacity="0.55" />
+              <circle cx="19" cy="4" r="0.9" fill="#8C8980" opacity="0.45" />
+              <circle cx="12" cy="18" r="1.2" fill="#B5B1A7" opacity="0.55" />
+              <circle cx="24" cy="22" r="0.8" fill="#6F6C65" opacity="0.4" />
+              <circle cx="4" cy="24" r="0.7" fill="#7D7971" opacity="0.35" />
+            </pattern>
+            <!-- Red terracotta tile pattern for portico -->
+            <pattern id="gresTile" width="24" height="24" patternUnits="userSpaceOnUse">
+              <rect width="24" height="24" fill="#B87A65" />
+              <path d="M24 0 L0 0 0 24" fill="none" stroke="#E4CFC6" stroke-width="1.3" opacity="0.65" />
+            </pattern>
+            <!-- Wood slat pattern -->
+            <pattern id="wood" width="10" height="10" patternUnits="userSpaceOnUse">
+              <rect width="10" height="10" fill="#8E603B" />
+              <line x1="0" y1="0" x2="0" y2="10" stroke="#5E3D22" stroke-width="2" />
+            </pattern>
+            <!-- Skylight hatch -->
+            <pattern id="skylight" width="36" height="36" patternUnits="userSpaceOnUse">
+              <rect width="36" height="36" fill="rgba(220,238,218,0.45)" />
+              <path d="M36 0 L0 0 0 36" fill="none" stroke="#6B8E67" stroke-width="1" stroke-dasharray="4 3" opacity="0.65" />
+            </pattern>
+            <!-- Arrowhead markers -->
+            <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 1 L10 5 L0 9 z" fill="#9A7324" />
+            </marker>
+            <marker id="arrowOlive" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 1 L10 5 L0 9 z" fill="#263224" />
+            </marker>
+            <marker id="arrowCar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M0 1 L10 5 L0 9 z" fill="#465866" />
+            </marker>
+            <style>
+              .dim-line { stroke: #3E483C; stroke-width: 1.4; }
+              .dim-text { font-size: 13px; font-weight: 700; fill: #263224; text-anchor: middle; }
+              .zone-title { font-size: 13.5px; font-weight: 800; fill: #1F2A1E; letter-spacing: 0.7px; }
+              .zone-sub { font-size: 10.5px; font-weight: 600; fill: #4E584C; }
+              .wall-olive { fill: #263224; }
+              .glass-line { stroke: #2D9CDB; stroke-width: 6; opacity: 0.7; }
+              .glass-frame { stroke: #181E17; stroke-width: 2; stroke-dasharray: 22 6; }
+            </style>
+          </defs>
+
+          <!-- Subtle drafting grid -->
+          <rect x="0" y="0" width="1380" height="940" fill="#F4EFE6" />
+          <g stroke="rgba(38,50,36,0.06)" stroke-width="1">
+            <line x1="150" y1="90" x2="150" y2="850" />
+            <line x1="330" y1="90" x2="330" y2="850" />
+            <line x1="654" y1="90" x2="654" y2="850" />
+            <line x1="1014" y1="90" x2="1014" y2="850" />
+            <line x1="1248" y1="90" x2="1248" y2="850" />
+            <line x1="100" y1="165" x2="1310" y2="165" />
+            <line x1="100" y1="460" x2="1310" y2="460" />
+            <line x1="100" y1="755" x2="1310" y2="755" />
+          </g>
+
+          <!-- CALLE 76 STREET STRIP -->
+          <rect x="28" y="130" width="90" height="660" rx="6" fill="#3B403B" />
+          <line x1="73" y1="155" x2="73" y2="765" stroke="#E7C77A" stroke-width="3" stroke-dasharray="18 14" />
+          <rect x="47" y="210" width="52" height="500" rx="8" fill="#3B403B" />
+          <text x="73" y="460" fill="#F4EFE6" font-size="14" font-weight="800" letter-spacing="2.8" text-anchor="middle" transform="rotate(-90 73 460)">
+            CALLE 76 · SAN FELIPE · ALTO FLUJO
+          </text>
+          <!-- Sidewalk -->
+          <rect x="118" y="130" width="32" height="660" fill="#CFCAC0" stroke="#A6A096" stroke-width="1" />
+          <text x="134" y="460" fill="#4C4842" font-size="10" font-weight="700" letter-spacing="2" text-anchor="middle" transform="rotate(-90 134 460)">
+            ANDÉN PÚBLICO
+          </text>
+
+          <!-- PORTICO / ANTEJARDIN (Gres Tile) -->
+          <rect x="150" y="165" width="180" height="590" fill="url(#gresTile)" opacity="0.88" />
+          <!-- Front black fence (Reja exterior) -->
+          <line x1="150" y1="165" x2="150" y2="235" stroke="#181D17" stroke-width="8" />
+          <line x1="150" y1="235" x2="150" y2="575" stroke="#181D17" stroke-width="3" stroke-dasharray="8 8" />
+          <line x1="150" y1="575" x2="150" y2="755" stroke="#181D17" stroke-width="8" />
+          <!-- Label portico -->
+          <rect x="168" y="218" width="144" height="52" rx="6" fill="rgba(244,239,230,0.9)" stroke="#7E5242" stroke-width="1" />
+          <text x="240" y="240" class="zone-title" text-anchor="middle" font-size="11.5">PÓRTICO CUBIERTO</text>
+          <text x="240" y="257" class="zone-sub" text-anchor="middle">Gres rojo · 20.0 m²</text>
+
+          <!-- Independent upstairs access (right wall of portico) -->
+          <rect x="240" y="698" width="68" height="44" fill="#E8E1D4" stroke="#7A4C3E" stroke-width="1.5" stroke-dasharray="4 3" />
+          <path d="M274 748 L274 708" stroke="#7A4C3E" stroke-width="2" marker-end="url(#arrowOlive)" />
+          <text x="274" y="691" font-size="9.5" font-weight="800" fill="#5D372B" text-anchor="middle">ACCESO 2.° PISO</text>
+          <text x="274" y="679" font-size="8.5" font-weight="600" fill="#5D372B" text-anchor="middle">(Despejado)</text>
+
+          <!-- Outdoor terrace cafe tables in portico (left-center) -->
+          <g transform="translate(215, 515)">
+            <circle cx="0" cy="0" r="21" fill="url(#wood)" stroke="#3D2614" stroke-width="1.5" />
+            <circle cx="-30" cy="0" r="9" fill="#263224" />
+            <circle cx="30" cy="0" r="9" fill="#263224" />
+          </g>
+          <g transform="translate(215, 610)">
+            <circle cx="0" cy="0" r="21" fill="url(#wood)" stroke="#3D2614" stroke-width="1.5" />
+            <circle cx="-30" cy="0" r="9" fill="#263224" />
+            <circle cx="30" cy="0" r="9" fill="#263224" />
+          </g>
+
+          <!-- Linear drainage grate (Rejilla lineal) -->
+          <rect x="316" y="177" width="14" height="566" fill="#464B46" />
+          <g stroke="#B8BCB6" stroke-width="1.2">
+            <line x1="316" y1="190" x2="330" y2="190" />
+            <line x1="316" y1="210" x2="330" y2="210" />
+            <line x1="316" y1="230" x2="330" y2="230" />
+            <line x1="316" y1="250" x2="330" y2="250" />
+            <line x1="316" y1="270" x2="330" y2="270" />
+            <line x1="316" y1="290" x2="330" y2="290" />
+            <line x1="316" y1="310" x2="330" y2="310" />
+            <line x1="316" y1="330" x2="330" y2="330" />
+            <line x1="316" y1="350" x2="330" y2="350" />
+            <line x1="316" y1="370" x2="330" y2="370" />
+            <line x1="316" y1="390" x2="330" y2="390" />
+            <line x1="316" y1="410" x2="330" y2="410" />
+            <line x1="316" y1="430" x2="330" y2="430" />
+            <line x1="316" y1="450" x2="330" y2="450" />
+            <line x1="316" y1="470" x2="330" y2="470" />
+            <line x1="316" y1="490" x2="330" y2="490" />
+            <line x1="316" y1="510" x2="330" y2="510" />
+            <line x1="316" y1="530" x2="330" y2="530" />
+            <line x1="316" y1="550" x2="330" y2="550" />
+            <line x1="316" y1="570" x2="330" y2="570" />
+            <line x1="316" y1="590" x2="330" y2="590" />
+            <line x1="316" y1="610" x2="330" y2="610" />
+            <line x1="316" y1="630" x2="330" y2="630" />
+            <line x1="316" y1="650" x2="330" y2="650" />
+            <line x1="316" y1="670" x2="330" y2="670" />
+            <line x1="316" y1="690" x2="330" y2="690" />
+            <line x1="316" y1="710" x2="330" y2="710" />
+            <line x1="316" y1="730" x2="330" y2="730" />
+          </g>
+
+          <!-- INTERIOR TERRAZZO FLOOR (105 m2) -->
+          <rect x="330" y="165" width="918" height="590" fill="url(#terrazzo)" />
+
+          <!-- REAR SKYLIGHT ZONE OVERLAY (Claraboya existente) -->
+          <rect x="965" y="177" width="271" height="566" fill="url(#skylight)" />
+          <line x1="965" y1="177" x2="965" y2="743" stroke="#4D6E48" stroke-width="2" stroke-dasharray="10 6" />
+          <rect x="970" y="185" width="256" height="20" rx="4" fill="rgba(244,239,230,0.92)" />
+          <text x="1098" y="198.5" font-size="8.4" font-weight="800" fill="#2E4D2A" text-anchor="middle" letter-spacing="0.4">
+            FRANJA PLANA HORIZONTAL · ~2.60 m (MURO CIEGO)
+          </text>
+
+          <!-- ZONE 1: BDP 3-VEHICLE CONTINUOUS LANE (North/Left Nave, 52 m2) -->
+          <rect x="342" y="185" width="888" height="232" rx="8" fill="rgba(70,88,102,0.07)" stroke="#465866" stroke-width="1.5" stroke-dasharray="8 6" />
+
+          <!-- Vehicle 1: Front - Photo Shoot & Reels -->
+          <g transform="translate(362, 212)">
+            <rect x="0" y="0" width="256" height="106" rx="28" fill="#3D4449" stroke="#1E2326" stroke-width="2.2" />
+            <rect x="52" y="11" width="140" height="84" rx="14" fill="#5D676E" stroke="#2D3338" stroke-width="1.4" />
+            <path d="M80 15 L104 15 L100 91 L80 91 Q68 53 80 15 Z" fill="#9BB6C7" opacity="0.72" />
+            <path d="M172 17 L188 17 Q198 53 188 89 L172 89 Z" fill="#9BB6C7" opacity="0.65" />
+            <ellipse cx="78" cy="-4" rx="8" ry="4" fill="#3D4449" />
+            <ellipse cx="78" cy="110" rx="8" ry="4" fill="#3D4449" />
+            <path d="M4 18 Q13 12 21 20 L16 32 Q8 32 4 18 Z" fill="#F2E2B6" />
+            <path d="M4 88 Q13 94 21 86 L16 74 Q8 74 4 88 Z" fill="#F2E2B6" />
+            <path d="M251 15 L243 19 L243 35 L253 31 Z" fill="#C94A4A" />
+            <path d="M251 91 L243 87 L243 71 L253 75 Z" fill="#C94A4A" />
+            <text x="128" y="57" fill="#F4EFE6" font-size="10.2" font-weight="800" text-anchor="middle" letter-spacing="0.9">1 · TOMA DE FOTOS</text>
+          </g>
+          <text x="490" y="340" font-size="9.2" font-weight="800" fill="#263224" text-anchor="middle">SET FOTO &amp; REELS · BDP</text>
+          <text x="490" y="353" font-size="8.2" font-weight="600" fill="#4E584C" text-anchor="middle">Rieles LED 3000K + difusor</text>
+
+          <!-- Vehicle 2: Middle - Ready for Special Delivery -->
+          <g transform="translate(650, 212)">
+            <rect x="0" y="0" width="256" height="106" rx="28" fill="#5A5248" stroke="#1E2326" stroke-width="2.2" />
+            <rect x="52" y="11" width="140" height="84" rx="14" fill="#7D7367" stroke="#2D3338" stroke-width="1.4" />
+            <path d="M80 15 L104 15 L100 91 L80 91 Q68 53 80 15 Z" fill="#C9D8DF" opacity="0.72" />
+            <path d="M172 17 L188 17 Q198 53 188 89 L172 89 Z" fill="#C9D8DF" opacity="0.65" />
+            <ellipse cx="78" cy="-4" rx="8" ry="4" fill="#5A5248" />
+            <ellipse cx="78" cy="110" rx="8" ry="4" fill="#5A5248" />
+            <path d="M4 18 Q13 12 21 20 L16 32 Q8 32 4 18 Z" fill="#F2E2B6" />
+            <path d="M4 88 Q13 94 21 86 L16 74 Q8 74 4 88 Z" fill="#F2E2B6" />
+            <path d="M251 15 L243 19 L243 35 L253 31 Z" fill="#C94A4A" />
+            <path d="M251 91 L243 87 L243 71 L253 75 Z" fill="#C94A4A" />
+            <text x="128" y="57" fill="#F4EFE6" font-size="10.2" font-weight="800" text-anchor="middle" letter-spacing="0.9">2 · ENTREGA ESPECIAL</text>
+          </g>
+          <text x="778" y="340" font-size="9.2" font-weight="800" fill="#263224" text-anchor="middle">LISTO PARA ENTREGA VIP</text>
+          <text x="778" y="353" font-size="8.2" font-weight="600" fill="#4E584C" text-anchor="middle">Ritual con café de origen</text>
+
+          <!-- Vehicle 3: Rear - Final Detailing -->
+          <g transform="translate(938, 212)">
+            <rect x="0" y="0" width="256" height="106" rx="28" fill="#2E3D31" stroke="#182017" stroke-width="2.2" />
+            <rect x="52" y="11" width="140" height="84" rx="14" fill="#465949" stroke="#2D3338" stroke-width="1.4" />
+            <path d="M80 15 L104 15 L100 91 L80 91 Q68 53 80 15 Z" fill="#B5CAD4" opacity="0.72" />
+            <path d="M172 17 L188 17 Q198 53 188 89 L172 89 Z" fill="#B5CAD4" opacity="0.65" />
+            <ellipse cx="78" cy="-4" rx="8" ry="4" fill="#2E3D31" />
+            <ellipse cx="78" cy="110" rx="8" ry="4" fill="#2E3D31" />
+            <path d="M4 18 Q13 12 21 20 L16 32 Q8 32 4 18 Z" fill="#F2E2B6" />
+            <path d="M4 88 Q13 94 21 86 L16 74 Q8 74 4 88 Z" fill="#F2E2B6" />
+            <path d="M251 15 L243 19 L243 35 L253 31 Z" fill="#C94A4A" />
+            <path d="M251 91 L243 87 L243 71 L253 75 Z" fill="#C94A4A" />
+            <text x="128" y="57" fill="#F4EFE6" font-size="9.8" font-weight="800" text-anchor="middle" letter-spacing="0.7">3 · ALISTAMIENTO FINAL</text>
+          </g>
+          <text x="1066" y="340" font-size="9.2" font-weight="800" fill="#263224" text-anchor="middle">ALISTAMIENTO &amp; DETAILING</text>
+          <text x="1066" y="353" font-size="8.2" font-weight="600" fill="#4E584C" text-anchor="middle">Luz cenital natural</text>
+
+          <text x="786" y="391" class="zone-title" font-size="11.5" text-anchor="middle">CARRIL AUTOMOTRIZ BDP · 3 VEHÍCULOS EN LÍNEA · 52.0 m²</text>
+          <text x="786" y="407" class="zone-sub" font-size="9.6" text-anchor="middle">1. Toma de fotos  →  2. Entrega especial  →  3. Alistamiento final (sin columnas ni obstáculos en la nave izquierda)</text>
+
+          <!-- Vehicle entry arrow -->
+          <line x1="205" y1="296" x2="355" y2="296" stroke="#465866" stroke-width="2.5" stroke-dasharray="10 6" marker-end="url(#arrowCar)" />
+          <rect x="165" y="274" width="144" height="17" rx="3" fill="rgba(244,239,230,0.88)" />
+          <text x="237" y="286" font-size="9" font-weight="800" fill="#33434F" text-anchor="middle">INGRESO VEHICULAR (4.5 m)</text>
+
+          <!-- ZONE 2: SEMICIRCULAR COFFEE BAR ORIGEN & ALQUIMIA (Front Right, 18 m2) -->
+          <!-- Back display shelves against olive wall (cafes, metodos, vasos y termos) -->
+          <rect x="352" y="711" width="235" height="29" rx="3" fill="#5A3921" stroke="#C8A24E" stroke-width="1.5" />
+          <text x="470" y="729" fill="#F4EFE6" font-size="8.4" font-weight="800" text-anchor="middle" letter-spacing="0.5">CAFÉS · MÉTODOS · VASOS &amp; TERMOS</text>
+
+          <!-- Semicircular Black Marble Counter + Wood Serial Planes Base -->
+          <path d="M368 656 A 92 78 0 0 1 552 656 L 552 690 L 368 690 Z" fill="#1C1F1D" stroke="#C8A24E" stroke-width="2.4" />
+          <!-- Layered wood serial ribs arc -->
+          <path d="M368 656 A 92 78 0 0 1 552 656" fill="none" stroke="#8E603B" stroke-width="8" stroke-dasharray="5 4" />
+          <path d="M398 660 A 62 52 0 0 1 522 660 L 522 686 L 398 686 Z" fill="#2A2E2B" />
+          <text x="460" y="624" fill="#E8D5A0" font-size="9" font-weight="800" text-anchor="middle" letter-spacing="1.1">MÁRMOL NEGRO</text>
+          <text x="460" y="637" fill="#D5CCB9" font-size="7.6" font-weight="700" text-anchor="middle">BASE PLANOS SERIADOS</text>
+          <!-- Bar espresso & brewing icons -->
+          <rect x="415" y="655" width="40" height="22" rx="3" fill="#111" stroke="#C8A24E" stroke-width="1" />
+          <text x="435" y="669" fill="#E8D5A0" font-size="6.8" font-weight="800" text-anchor="middle">ESPR.</text>
+          <circle cx="476" cy="666" r="8" fill="#E8E2D6" stroke="#3D2614" stroke-width="1" />
+          <text x="476" y="669" fill="#263224" font-size="6" font-weight="800" text-anchor="middle">V60</text>
+          <circle cx="498" cy="666" r="8" fill="#C8A24E" stroke="#3D2614" stroke-width="1" />
+          <text x="498" y="669" fill="#161D15" font-size="5.5" font-weight="800" text-anchor="middle">TER.</text>
+          <!-- Curved stools -->
+          <circle cx="362" cy="614" r="9" fill="#A66A3E" stroke="#2B1B0F" stroke-width="1.3" />
+          <circle cx="394" cy="574" r="9" fill="#A66A3E" stroke="#2B1B0F" stroke-width="1.3" />
+          <circle cx="460" cy="558" r="9" fill="#A66A3E" stroke="#2B1B0F" stroke-width="1.3" />
+          <circle cx="526" cy="574" r="9" fill="#A66A3E" stroke="#2B1B0F" stroke-width="1.3" />
+          <circle cx="558" cy="614" r="9" fill="#A66A3E" stroke="#2B1B0F" stroke-width="1.3" />
+          <!-- Zone title -->
+          <text x="466" y="502" class="zone-title" font-size="11.5" text-anchor="middle">ORIGEN &amp; ALQUIMIA · 18.0 m²</text>
+          <text x="466" y="517" class="zone-sub" font-size="9.4" text-anchor="middle">Barra semicírculo · Mármol negro + madera</text>
+          <text x="466" y="530" class="zone-sub" font-size="9.1" text-anchor="middle">Cafés, métodos, vasos &amp; termos</text>
+
+          <!-- ZONE 3: EMINENCIA BARBER SHOP (Glass Walls, Middle Right, 21 m2) -->
+          <rect x="614" y="482" width="338" height="261" fill="rgba(38,50,36,0.12)" />
+          <line x1="614" y1="482" x2="952" y2="482" class="glass-line" />
+          <line x1="614" y1="482" x2="952" y2="482" class="glass-frame" />
+          <line x1="614" y1="482" x2="614" y2="743" class="glass-line" />
+          <line x1="614" y1="482" x2="614" y2="743" class="glass-frame" />
+          <line x1="952" y1="482" x2="952" y2="743" class="glass-line" />
+          <line x1="952" y1="482" x2="952" y2="743" class="glass-frame" />
+          <!-- Sliding glass door -->
+          <rect x="628" y="476" width="76" height="12" fill="#F4EFE6" stroke="#181E17" stroke-width="1.5" />
+          <text x="666" y="502" font-size="7.4" font-weight="800" fill="#1C5F85" text-anchor="middle">PUERTA CRISTAL</text>
+          <!-- Glass Showcase Vitrine (Sneakers, Urban Clothing, Jewelry) -->
+          <rect x="720" y="488" width="218" height="36" rx="4" fill="#F8F3E8" stroke="#C8A24E" stroke-width="2" />
+          <text x="829" y="503" font-size="8.2" font-weight="800" fill="#263224" text-anchor="middle">VITRINA CRISTAL ILUMINADA</text>
+          <text x="829" y="516" font-size="7.4" font-weight="700" fill="#6B5322" text-anchor="middle">Tenis · Ropa Urbana · Joyería</text>
+
+          <!-- 3 Barber Stations along south wall -->
+          <g transform="translate(672, 712)">
+            <rect x="-24" y="0" width="48" height="28" fill="url(#wood)" stroke="#3D2614" stroke-width="1.4" />
+            <line x1="-20" y1="29" x2="20" y2="29" stroke="#E8D5A0" stroke-width="3" />
+            <circle cx="0" cy="-32" r="19" fill="#A6653C" stroke="#231810" stroke-width="2" />
+            <text x="0" y="-28" fill="#FFF" font-size="9" font-weight="800" text-anchor="middle">S1</text>
+          </g>
+          <g transform="translate(766, 712)">
+            <rect x="-24" y="0" width="48" height="28" fill="url(#wood)" stroke="#3D2614" stroke-width="1.4" />
+            <line x1="-20" y1="29" x2="20" y2="29" stroke="#E8D5A0" stroke-width="3" />
+            <circle cx="0" cy="-32" r="19" fill="#A6653C" stroke="#231810" stroke-width="2" />
+            <text x="0" y="-28" fill="#FFF" font-size="9" font-weight="800" text-anchor="middle">S2</text>
+          </g>
+          <g transform="translate(860, 712)">
+            <rect x="-24" y="0" width="48" height="28" fill="url(#wood)" stroke="#3D2614" stroke-width="1.4" />
+            <line x1="-20" y1="29" x2="20" y2="29" stroke="#E8D5A0" stroke-width="3" />
+            <circle cx="0" cy="-32" r="19" fill="#A6653C" stroke="#231810" stroke-width="2" />
+            <text x="0" y="-28" fill="#FFF" font-size="9" font-weight="800" text-anchor="middle">S3</text>
+          </g>
+          <!-- Steam Cleaning Station (Limpieza de Vapor) -->
+          <rect x="626" y="556" width="52" height="72" rx="6" fill="#D5E3E8" stroke="#1F4D66" stroke-width="1.8" />
+          <text x="652" y="588" font-size="7.2" font-weight="800" fill="#1F4D66" text-anchor="middle">LIMPIEZA</text>
+          <text x="652" y="600" font-size="7.2" font-weight="800" fill="#1F4D66" text-anchor="middle">DE VAPOR</text>
+
+          <text x="816" y="568" class="zone-title" font-size="10.2" text-anchor="middle">EMINENCIA BARBER SHOP · 21 m²</text>
+          <text x="816" y="584" class="zone-sub" font-size="8.9" text-anchor="middle">Paredes en cristal · Cortes creativos</text>
+          <text x="816" y="598" class="zone-sub" font-size="8.9" text-anchor="middle">Vapor + vitrina tenis, ropa y joyería</text>
+
+          <!-- ZONE 4: GLASS-WALLED EXECUTIVE OFFICE + COMPACT WC (Rear Right, BEHIND barbershop, 14 m2) -->
+          <rect x="952" y="482" width="284" height="261" fill="rgba(220,238,218,0.28)" />
+          <line x1="952" y1="482" x2="1236" y2="482" class="glass-line" />
+          <line x1="952" y1="482" x2="1236" y2="482" class="glass-frame" />
+          <!-- Glass door to office -->
+          <rect x="968" y="476" width="70" height="12" fill="#F4EFE6" stroke="#181E17" stroke-width="1.5" />
+          <text x="1012" y="502" font-size="7.2" font-weight="800" fill="#1C5F85" text-anchor="middle">ACCESO OFICINA</text>
+          <!-- Executive Walnut Desk -->
+          <rect x="1012" y="598" width="118" height="44" rx="5" fill="url(#wood)" stroke="#3D2614" stroke-width="2" />
+          <circle cx="1071" cy="658" r="14" fill="#263224" stroke="#C8A24E" stroke-width="1.4" />
+          <circle cx="1044" cy="580" r="11" fill="#A6653C" />
+          <circle cx="1098" cy="580" r="11" fill="#A6653C" />
+          <!-- Rear corner compact WC -->
+          <rect x="1156" y="645" width="80" height="98" fill="#D5D2CA" stroke="#263224" stroke-width="3.5" />
+          <text x="1196" y="692" font-size="9" font-weight="800" fill="#263224" text-anchor="middle">BAÑO</text>
+          <text x="1196" y="704" font-size="7.2" font-weight="600" fill="#4C564A" text-anchor="middle">Compacto</text>
+          <!-- Green planter edge inside office -->
+          <rect x="1178" y="494" width="48" height="132" rx="6" fill="#3B5B35" stroke="#5E3D22" stroke-width="2" />
+          <circle cx="1202" cy="524" r="18" fill="#4E7A44" />
+          <circle cx="1202" cy="566" r="19" fill="#639457" />
+          <circle cx="1202" cy="602" r="15" fill="#3A6132" />
+
+          <text x="1064" y="530" class="zone-title" font-size="10.8" text-anchor="middle">OFICINA EN CRISTAL</text>
+          <text x="1064" y="544" class="zone-title" font-size="10.2" text-anchor="middle">14.0 m² (DETRÁS BARBERÍA)</text>
+          <text x="1064" y="559" class="zone-sub" font-size="8.6" text-anchor="middle">Cierres BDP · Dirección · Plantas</text>
+
+          <!-- Indoor Potted Plants (Naturaleza throughout) -->
+          <g fill="#44733B" stroke="#5E3D22" stroke-width="2">
+            <circle cx="348" cy="522" r="15" />
+            <circle cx="348" cy="722" r="15" />
+            <circle cx="598" cy="722" r="15" />
+            <circle cx="598" cy="496" r="13" />
+            <circle cx="352" cy="436" r="13" />
+            <circle cx="1212" cy="436" r="14" />
+            <circle cx="180" cy="195" r="19" />
+            <circle cx="180" cy="725" r="19" />
+          </g>
+
+          <!-- Structural Walls (Dark Olive Matte #263224) -->
+          <!-- North (Top) Wall -->
+          <rect x="318" y="153" width="942" height="24" class="wall-olive" />
+          <!-- South (Bottom) Wall -->
+          <rect x="318" y="743" width="942" height="24" class="wall-olive" />
+          <!-- East (Back) Wall -->
+          <rect x="1236" y="153" width="24" height="614" class="wall-olive" />
+          <!-- West (Front) Wall framing the wide folding glass garage door -->
+          <rect x="318" y="153" width="20" height="36" class="wall-olive" />
+          <rect x="318" y="514" width="20" height="253" class="wall-olive" />
+          <!-- Folding glass doors (4.50 m opening) -->
+          <line x1="328" y1="189" x2="328" y2="514" stroke="#2D9CDB" stroke-width="5" opacity="0.7" />
+          <line x1="328" y1="189" x2="328" y2="514" stroke="#181D17" stroke-width="2" stroke-dasharray="18 6" />
+          <!-- Pedestrian glass door near coffee bar -->
+          <line x1="328" y1="538" x2="328" y2="626" stroke="#2D9CDB" stroke-width="5" opacity="0.7" />
+          <path d="M328 538 Q390 538 390 600" fill="none" stroke="#181D17" stroke-width="1.5" stroke-dasharray="4 4" />
+
+          <!-- CENTRAL STRUCTURAL COLUMNS (Real C1 & C2 from video!) -->
+          <rect x="632" y="446" width="28" height="28" fill="#182017" stroke="#C8A24E" stroke-width="2" />
+          <text x="646" y="437" font-size="10.5" font-weight="800" fill="#1F2A1E" text-anchor="middle">COL. C1</text>
+
+          <rect x="992" y="446" width="28" height="28" fill="#182017" stroke="#C8A24E" stroke-width="2" />
+          <text x="1006" y="437" font-size="10.5" font-weight="800" fill="#1F2A1E" text-anchor="middle">COL. C2</text>
+
+          <!-- REAL UTILITIES DETECTED IN VIDEO -->
+          <!-- Electrical panel on front-right wall -->
+          <rect x="442" y="741" width="38" height="16" fill="#F2C94C" stroke="#181D17" stroke-width="1.6" />
+          <text x="461" y="782" font-size="10.5" font-weight="800" fill="#9A7324" text-anchor="middle">⚡ TABLERO ELÉCTRICO REAL</text>
+          <text x="461" y="795" font-size="9" font-weight="600" fill="#5D5549" text-anchor="middle">(Ideal para barra espresso)</text>
+
+          <!-- Plumbing drop on rear-left wall -->
+          <circle cx="805" cy="176" r="10" fill="#2F80ED" stroke="#181D17" stroke-width="1.5" />
+          <text x="805" y="143" font-size="10.5" font-weight="800" fill="#1C5F85" text-anchor="middle">💧 BAJANTE SANITARIA REAL</text>
+
+          <!-- DIMENSION LINES (Top & Bottom & Right) -->
+          <!-- Overall Length 15.25 m -->
+          <line x1="150" y1="825" x2="1248" y2="825" class="dim-line" marker-start="url(#arrowOlive)" marker-end="url(#arrowOlive)" />
+          <text x="699" y="846" class="dim-text">15.25 m (LONGITUD TOTAL INCLUYENDO PÓRTICO)</text>
+
+          <!-- Segment lengths -->
+          <line x1="150" y1="108" x2="330" y2="108" class="dim-line" marker-start="url(#arrowOlive)" marker-end="url(#arrowOlive)" />
+          <text x="240" y="100" class="dim-text">2.50 m</text>
+
+          <line x1="330" y1="108" x2="646" y2="108" class="dim-line" marker-start="url(#arrowOlive)" marker-end="url(#arrowOlive)" />
+          <text x="488" y="100" class="dim-text">4.40 m</text>
+
+          <line x1="646" y1="108" x2="1006" y2="108" class="dim-line" marker-start="url(#arrowOlive)" marker-end="url(#arrowOlive)" />
+          <text x="826" y="100" class="dim-text">5.00 m</text>
+
+          <line x1="1006" y1="108" x2="1248" y2="108" class="dim-line" marker-start="url(#arrowOlive)" marker-end="url(#arrowOlive)" />
+          <text x="1127" y="100" class="dim-text">3.35 m</text>
+
+          <!-- Overall Width 8.20 m (Right side) -->
+          <line x1="1302" y1="165" x2="1302" y2="755" class="dim-line" marker-start="url(#arrowOlive)" marker-end="url(#arrowOlive)" />
+          <text x="1325" y="460" class="dim-text" transform="rotate(-90 1325 460)">8.20 m (ANCHO TOTAL · 2 NAVES)</text>
+
+          <!-- Pedestrian flow line + First-Person POV markers (1->6) -->
+          <path d="M165 568 L616 568 L616 446 L1045 446" fill="none" stroke="#9A7324" stroke-width="2.2" stroke-dasharray="6 5" marker-end="url(#arrowGold)" />
+          <!-- Flat transverse ceiling beams (2.60 m height) across C1 & C2 -->
+          <line x1="646" y1="177" x2="646" y2="743" stroke="#5D5549" stroke-width="2" stroke-dasharray="12 8" opacity="0.6" />
+          <line x1="1006" y1="177" x2="1006" y2="743" stroke="#5D5549" stroke-width="2" stroke-dasharray="12 8" opacity="0.6" />
+          <!-- POV Camera Route Markers -->
+          <g font-size="9.5" font-weight="900" text-anchor="middle">
+            <circle cx="166" cy="480" r="11" fill="#C8A24E" stroke="#161D15" stroke-width="1.5" /><text x="166" y="483.5" fill="#161D15">1</text>
+            <circle cx="300" cy="450" r="11" fill="#C8A24E" stroke="#161D15" stroke-width="1.5" /><text x="300" y="453.5" fill="#161D15">2</text>
+            <circle cx="430" cy="462" r="11" fill="#C8A24E" stroke="#161D15" stroke-width="1.5" /><text x="430" y="465.5" fill="#161D15">3</text>
+            <circle cx="610" cy="442" r="11" fill="#C8A24E" stroke="#161D15" stroke-width="1.5" /><text x="610" y="445.5" fill="#161D15">4</text>
+            <circle cx="740" cy="635" r="11" fill="#C8A24E" stroke="#161D15" stroke-width="1.5" /><text x="740" y="638.5" fill="#161D15">5</text>
+            <circle cx="1040" cy="442" r="11" fill="#C8A24E" stroke="#161D15" stroke-width="1.5" /><text x="1040" y="445.5" fill="#161D15">6</text>
+          </g>
+
+          <!-- NORTH / ORIENTATION COMPASS -->
+          <g transform="translate(1285, 840)">
+            <circle cx="0" cy="0" r="28" fill="#263224" stroke="#C8A24E" stroke-width="1.5" />
+            <polygon points="-18,0 2,-7 -3,0 2,7" fill="#C8A24E" />
+            <text x="4" y="17" fill="#F4EFE6" font-size="7.5" font-weight="800" text-anchor="middle">CLL 76</text>
+          </g>
+
+          <!-- Title callout bottom left -->
+          <text x="150" y="888" font-size="11.5" font-weight="700" fill="#263224">
+            NOTAS: Cotas referenciales derivadas del recorrido en video (20261219_182019.mp4) y área reportada de 125 m². Validar medidas exactas en obra antes de fabricar carpintería y vidrios.
+          </text>
+        </svg>
+      </div>
+
+      <!-- SIDEBAR -->
+      <div class="sidebar">
+        <div class="panel">
+          <h2>Cuadro de Áreas por Zona</h2>
+          <table class="areas">
+            <thead>
+              <tr><th>Espacio / Uso</th><th class="num">Área</th><th class="num">%</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Carril 3 Vehículos (BDP)</td><td class="num">52.0 m²</td><td class="num">41.6%</td></tr>
+              <tr><td>Eminencia Barber Shop (cristal)</td><td class="num">21.0 m²</td><td class="num">16.8%</td></tr>
+              <tr><td>Origen &amp; Alquimia (semicírculo)</td><td class="num">18.0 m²</td><td class="num">14.4%</td></tr>
+              <tr><td>Oficina en Cristal + Baño</td><td class="num">14.0 m²</td><td class="num">11.2%</td></tr>
+              <tr><td>Pórtico / Terraza Gres</td><td class="num">20.0 m²</td><td class="num">16.0%</td></tr>
+              <tr class="total"><td>TOTAL HUB SAN FELIPE</td><td class="num">125.0 m²</td><td class="num">100%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel">
+          <h2>Paleta &amp; Materialidad Propuesta</h2>
+          <div class="swatches">
+            <div class="swatch">
+              <div class="chip" style="background:#263224;"></div>
+              <div><div class="st">Verde Oliva Oscuro</div><div class="sd">#263224 · Mate muros</div></div>
+            </div>
+            <div class="swatch">
+              <div class="chip" style="background:#8E603B;"></div>
+              <div><div class="st">Madera Nogal</div><div class="sd">Barras, estantes y arte</div></div>
+            </div>
+            <div class="swatch">
+              <div class="chip" style="background:#D9D7CE;"></div>
+              <div><div class="st">Terrazo Existente</div><div class="sd">Pulido gris (se conserva)</div></div>
+            </div>
+            <div class="swatch">
+              <div class="chip" style="background:#C8A24E;"></div>
+              <div><div class="st">Latón / Luz 3000K</div><div class="sd">Rieles, espejos, detalles</div></div>
+            </div>
+            <div class="swatch">
+              <div class="chip" style="background:linear-gradient(135deg,#2D9CDB,#182017);"></div>
+              <div><div class="st">Vidrio Templado</div><div class="sd">10 mm + hierro negro</div></div>
+            </div>
+            <div class="swatch">
+              <div class="chip" style="background:#4E7A44;"></div>
+              <div><div class="st">Vegetación Real</div><div class="sd">Ficus, monstera, palma</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Convenciones Gráficas</h2>
+          <div class="legend-list">
+            <div class="leg-item"><span class="leg-dot" style="background:#263224;"></span> Muro Verde Oliva</div>
+            <div class="leg-item"><span class="leg-dot" style="background:#2D9CDB;border:1px dashed #111;"></span> Vidrio + Marco Negro</div>
+            <div class="leg-item"><span class="leg-dot" style="background:#8E603B;"></span> Carpintería Madera</div>
+            <div class="leg-item"><span class="leg-dot" style="background:#4E7A44;border-radius:50%;"></span> Jardín / Plantas</div>
+            <div class="leg-item"><span class="leg-dot" style="background:#F2C94C;border:1px solid #111;"></span> Tablero Eléctrico</div>
+            <div class="leg-item"><span class="leg-dot" style="background:#2F80ED;border-radius:50%;"></span> Bajante Sanitaria</div>
+            <div class="leg-item"><span class="leg-dot" style="background:#465866;"></span> Ruta Vehicular</div>
+            <div class="leg-item"><span class="leg-dot" style="background:#9A7324;"></span> Flujo Peatonal</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Criterios de Diseño del Local Real</h2>
+          <ul class="notes-list">
+            <li><strong>Ahorro clave en piso:</strong> Se conserva el terrazo gris pulido existente, que armoniza perfecto con verde oliva y madera.</li>
+            <li><strong>Energía e hidráulica:</strong> La barra aprovecha el tablero frontal derecho; baño y bodega se alinean con la bajante real trasera.</li>
+            <li><strong>Concepto abierto real:</strong> La barbería se aísla acústicamente con vidrio templado 10 mm para mantener visual limpia desde la calle hasta el jardín.</li>
+            <li><strong>Piso superior independiente:</strong> El acceso lateral del pórtico queda 100% libre y separado del salón.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <div><strong>BDP · EMINENCIA BARBER SHOP · ORIGEN &amp; ALQUIMIA</strong> · 3 Vehículos en Línea · Café Semicircular · Barbería + Vitrina · Oficina en Cristal</div>
+      <div>Diagnóstico espacial basado en video de visita real (19 dic 2026 · GPS +4.6651, -74.0625) · Propuesta conceptual</div>
+    </div>
+  </div>
+</body>
+</html>

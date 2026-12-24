@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mapa del Sector, Competencia, Accesos y Parqueaderos · Calle 76 con 22</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px; height: 1200px; overflow: hidden;
+      background: #141A13;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: #F4EFE6;
+    }
+    .sheet {
+      width: 1920px; height: 1200px; padding: 26px 34px;
+      background: radial-gradient(circle at 12% 10%, rgba(200,162,78,0.09), transparent 45%),
+                  radial-gradient(circle at 88% 90%, rgba(56,74,52,0.32), transparent 45%), #141A13;
+      border: 1px solid rgba(200,162,78,0.28);
+      display: grid; grid-template-rows: 80px 1fr 44px; gap: 14px;
+    }
+    .header {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid rgba(200,162,78,0.35); padding-bottom: 10px;
+    }
+    .header .sub { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #C8A24E; font-weight: 800; margin-bottom: 3px; }
+    .header h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 31px; color: #F4EFE6; }
+    .pills { display: flex; gap: 10px; }
+    .pill { background: rgba(38,50,36,0.92); border: 1px solid rgba(200,162,78,0.35); padding: 8px 15px; border-radius: 8px; text-align: right; }
+    .pill .k { font-size: 9.5px; letter-spacing: 1.4px; text-transform: uppercase; color: #B7B0A1; display: block; }
+    .pill .v { font-size: 14.5px; font-weight: 800; color: #F4EFE6; }
+
+    .main { display: grid; grid-template-columns: 1fr 500px; gap: 18px; min-height: 0; }
+    .map-card {
+      background: #F4EFE6; border-radius: 12px; border: 2px solid rgba(200,162,78,0.45);
+      padding: 12px; position: relative; overflow: hidden;
+    }
+    .map-badge {
+      position: absolute; top: 14px; left: 16px; background: #263224; color: #F4EFE6;
+      padding: 6px 14px; border-radius: 6px; font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; z-index: 2;
+    }
+    .compass {
+      position: absolute; top: 14px; right: 16px; background: rgba(38,50,36,0.92); color: #E8D5A0;
+      padding: 6px 12px; border-radius: 6px; font-size: 11px; font-weight: 800; z-index: 2;
+    }
+    .sidebar { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+    .panel {
+      background: rgba(26,35,25,0.94); border: 1px solid rgba(200,162,78,0.26);
+      border-radius: 11px; padding: 13px 16px;
+    }
+    .panel h2 {
+      font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; color: #C8A24E;
+      font-weight: 800; margin-bottom: 8px; border-bottom: 1px solid rgba(200,162,78,0.2); padding-bottom: 5px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 11.2px; }
+    th, td { padding: 5.5px 4px; border-bottom: 1px solid rgba(244,239,230,0.08); text-align: left; vertical-align: top; }
+    th { color: #B7B0A1; font-size: 9.6px; text-transform: uppercase; letter-spacing: 0.8px; }
+    .tag-win { color: #8CE090; font-weight: 800; }
+    .legend-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 10px; font-size: 11px; color: #E5DFD3; }
+    .lg { display: flex; align-items: center; gap: 7px; }
+    .dot { width: 14px; height: 14px; border-radius: 4px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 900; color: #FFF; }
+    .bul-list { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 11.2px; line-height: 1.38; color: #DDD6C8; }
+    .bul-list strong { color: #E8D5A0; }
+    .footer {
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid rgba(200,162,78,0.25); font-size: 11px; color: #B7B0A1; padding-top: 6px;
+    }
+  </style>
+</head>
+<body>
+<div class="sheet">
+  <div class="header">
+    <div>
+      <div class="sub">Inteligencia Urbana · Cuadrante Calle 72–77 × Cra 20–25 (Bogotá)</div>
+      <h1>Mapa del Sector, Competencia, Accesos y Parqueaderos Auxiliares</h1>
+    </div>
+    <div class="pills">
+      <div class="pill"><span class="k">Ubicación Eje</span><span class="v">Calle 76 con 22</span></div>
+      <div class="pill"><span class="k">Dirección Exacta</span><span class="v">Calle 76 # 20C-08</span></div>
+      <div class="pill"><span class="k">TM Más Cercana</span><span class="v">Calle 76 (~180 m)</span></div>
+      <div class="pill"><span class="k">Lámina</span><span class="v">URB-01 · Sector</span></div>
+    </div>
+  </div>
+
+  <div class="main">
+    <!-- VECTOR URBAN MAP -->
+    <div class="map-card">
+      <div class="map-badge">Esquema Urbano Referencial · Radio ~500 m</div>
+      <div class="compass">▲ NORTE · → ORIENTE (CHAPINERO)</div>
+
+      <svg viewBox="0 0 1320 960" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0 1 L10 5 L0 9 z" fill="#263224" />
+          </marker>
+          <pattern id="artZone" width="18" height="18" patternUnits="userSpaceOnUse">
+            <rect width="18" height="18" fill="rgba(200,162,78,0.12)" />
+            <circle cx="9" cy="9" r="1.4" fill="rgba(154,115,36,0.28)" />
+          </pattern>
+          <pattern id="autoZone" width="20" height="20" patternUnits="userSpaceOnUse">
+            <rect width="20" height="20" fill="rgba(70,88,102,0.14)" />
+            <path d="M0 20 L20 0" stroke="rgba(70,88,102,0.22)" stroke-width="1.2" />
+          </pattern>
+        </defs>
+
+        <!-- Base map ground -->
+        <rect x="0" y="0" width="1320" height="960" fill="#EFEAE0" />
+
+        <!-- ZONAS MACRO -->
+        <!-- Automotive cluster West (Alcázares / 7 de Agosto) -->
+        <rect x="28" y="80" width="320" height="810" rx="18" fill="url(#autoZone)" stroke="#465866" stroke-width="2" stroke-dasharray="10 7" />
+        <rect x="44" y="96" width="286" height="58" rx="8" fill="rgba(53,68,80,0.92)" />
+        <text x="187" y="121" fill="#F4EFE6" font-size="13.5" font-weight="800" text-anchor="middle" letter-spacing="0.8">CLÚSTER AUTOMOTRIZ</text>
+        <text x="187" y="140" fill="#D5DFE6" font-size="11" font-weight="600" text-anchor="middle">Alcázares &amp; 7 de Agosto (Aliados Técnicos)</text>
+
+        <!-- Cultural District San Felipe -->
+        <rect x="415" y="255" width="590" height="555" rx="18" fill="url(#artZone)" stroke="#9A7324" stroke-width="2" stroke-dasharray="10 7" />
+
+        <!-- Chapinero / East Zone -->
+        <rect x="1080" y="80" width="212" height="810" rx="18" fill="rgba(38,50,36,0.08)" stroke="#62735E" stroke-width="1.5" stroke-dasharray="6 6" />
+        <text x="1186" y="124" fill="#263224" font-size="13" font-weight="800" text-anchor="middle">CHAPINERO</text>
+        <text x="1186" y="142" fill="#4E5C4B" font-size="10.5" font-weight="600" text-anchor="middle">Zona Comercial &amp; Oficinas</text>
+
+        <!-- VERTICAL AVENUES (Carreras) -->
+        <!-- Av. Carrera 24 (x=370) -->
+        <rect x="352" y="45" width="38" height="870" fill="#5A615B" />
+        <line x1="371" y1="55" x2="371" y2="905" stroke="#E7C77A" stroke-width="2" stroke-dasharray="14 10" />
+        <text x="371" y="460" fill="#FFFFFF" font-size="12.5" font-weight="800" letter-spacing="2.2" text-anchor="middle" transform="rotate(-90 371 460)">AV. CARRERA 24 · ALCÁZARES</text>
+
+        <!-- Carrera 22 (x=610) — Cultural Spine -->
+        <rect x="596" y="45" width="30" height="870" fill="#8C7B65" />
+        <text x="611" y="490" fill="#FFFFFF" font-size="11.5" font-weight="800" letter-spacing="2" text-anchor="middle" transform="rotate(-90 611 490)">CARRERA 22 · EJE CULTURAL</text>
+
+        <!-- Carrera 20C (x=820) -->
+        <rect x="808" y="45" width="22" height="870" fill="#9E9A90" />
+        <text x="819" y="540" fill="#2C302B" font-size="10" font-weight="800" letter-spacing="1.6" text-anchor="middle" transform="rotate(-90 819 540)">CRA 20C</text>
+
+        <!-- Av. Caracas / Autopista Norte (x=1030) -->
+        <rect x="1008" y="45" width="46" height="870" fill="#3B423D" />
+        <rect x="1024" y="45" width="14" height="870" fill="#B5382A" opacity="0.72" />
+        <text x="1031" y="520" fill="#FFFFFF" font-size="12.5" font-weight="800" letter-spacing="2.4" text-anchor="middle" transform="rotate(-90 1031 520)">AV. CARACAS / AUTONORTE · TRANSMILENIO</text>
+
+        <!-- HORIZONTAL STREETS (Calles) -->
+        <!-- Calle 77 (y=115) -->
+        <rect x="28" y="102" width="1264" height="22" fill="#ABA69B" opacity="0.75" />
+        <text x="900" y="117" fill="#2F332E" font-size="10.5" font-weight="800" letter-spacing="1.5">CALLE 77</text>
+
+        <!-- CALLE 76 (y=245) — MAIN ARTERY -->
+        <rect x="28" y="220" width="1264" height="48" fill="#38403A" />
+        <line x1="40" y1="244" x2="1280" y2="244" stroke="#E7C77A" stroke-width="2.5" stroke-dasharray="16 12" />
+        <rect x="440" y="231" width="190" height="26" rx="5" fill="#263224" stroke="#C8A24E" stroke-width="1" />
+        <text x="535" y="248" fill="#E8D5A0" font-size="11.5" font-weight="800" text-anchor="middle" letter-spacing="1.4">CALLE 76 (PRINCIPAL)</text>
+        <rect x="1096" y="231" width="176" height="26" rx="5" fill="#263224" stroke="#C8A24E" stroke-width="1" />
+        <text x="1184" y="248" fill="#E8D5A0" font-size="10.5" font-weight="800" text-anchor="middle">HACIA CLL 76 / CRA 15</text>
+
+        <!-- Calle 75 (y=415) -->
+        <rect x="28" y="403" width="1264" height="24" fill="#A6A095" />
+        <rect x="742" y="405" width="210" height="20" rx="4" fill="#A6A095" />
+        <text x="847" y="419" fill="#232722" font-size="10.2" font-weight="800" text-anchor="middle" letter-spacing="1">CALLE 75 (CIRCUITO GALERÍAS)</text>
+
+        <!-- Calle 74 (y=580) -->
+        <rect x="28" y="568" width="1264" height="24" fill="#A6A095" />
+        <text x="900" y="584" fill="#2E322D" font-size="10.5" font-weight="800" letter-spacing="1.2">CALLE 74</text>
+
+        <!-- Calle 73 (y=720) -->
+        <rect x="28" y="708" width="1264" height="22" fill="#ABA69B" />
+        <text x="900" y="723" fill="#2E322D" font-size="10.5" font-weight="800" letter-spacing="1.2">CALLE 73</text>
+
+        <!-- Calle 72 (y=860) -->
+        <rect x="28" y="844" width="1264" height="36" fill="#464D47" />
+        <text x="720" y="867" fill="#F4EFE6" font-size="12" font-weight="800" text-anchor="middle" letter-spacing="2">CALLE 72 (AV. CHILE)</text>
+
+        <!-- 3-MIN WALKING RADIUS RING AROUND OUR HUB -->
+        <circle cx="819" cy="244" r="195" fill="rgba(38,50,36,0.06)" stroke="#263224" stroke-width="1.8" stroke-dasharray="6 5" />
+        <text x="819" y="64" fill="#263224" font-size="10.5" font-weight="800" text-anchor="middle">RADIO CAMINABLE 3–4 MIN (~300 m)</text>
+
+        <!-- ★ OUR HUB: CALLE 76 # 20C-08 (near 76 x 22) -->
+        <g transform="translate(819, 244)">
+          <circle cx="0" cy="0" r="32" fill="#C8A24E" opacity="0.28" />
+          <circle cx="0" cy="0" r="21" fill="#263224" stroke="#C8A24E" stroke-width="3.5" />
+          <text x="0" y="6" fill="#E8D5A0" font-size="18" font-weight="900" text-anchor="middle">★</text>
+          <rect x="-126" y="-68" width="252" height="40" rx="8" fill="#182017" stroke="#C8A24E" stroke-width="2" />
+          <text x="0" y="-50" fill="#E8D5A0" font-size="11.5" font-weight="800" text-anchor="middle">NUESTRA CASA · CLL 76 # 20C-08</text>
+          <text x="0" y="-35" fill="#F4EFE6" font-size="9.5" font-weight="600" text-anchor="middle">BDP · Eminencia · Origen &amp; Alquimia</text>
+        </g>
+
+        <!-- TRANSMILENIO STATION CALLE 76 -->
+        <g transform="translate(1031, 244)">
+          <rect x="-24" y="-24" width="48" height="48" rx="9" fill="#B5382A" stroke="#FFFFFF" stroke-width="2.5" />
+          <text x="0" y="4" fill="#FFFFFF" font-size="12" font-weight="900" text-anchor="middle">TM</text>
+          <rect x="-76" y="-70" width="160" height="40" rx="6" fill="#FFFFFF" stroke="#B5382A" stroke-width="1.5" />
+          <text x="4" y="-53" fill="#8C2318" font-size="10.2" font-weight="800" text-anchor="middle">ESTACIÓN CALLE 76</text>
+          <text x="4" y="-38" fill="#4A4A4A" font-size="9.2" font-weight="600" text-anchor="middle">~180 m · 3 min a pie</text>
+        </g>
+
+        <!-- PARKING P1: PARQUE FÁCIL (Calle 76 # 20-26) -->
+        <g transform="translate(918, 286)">
+          <rect x="-18" y="-18" width="36" height="36" rx="8" fill="#1F6FEB" stroke="#FFFFFF" stroke-width="2" />
+          <text x="0" y="6" fill="#FFFFFF" font-size="18" font-weight="900" text-anchor="middle">P1</text>
+          <rect x="-66" y="24" width="144" height="36" rx="6" fill="#EBF3FF" stroke="#1F6FEB" stroke-width="1.4" />
+          <text x="6" y="39" fill="#0F4AA6" font-size="9.8" font-weight="800" text-anchor="middle">Parque Fácil</text>
+          <text x="6" y="52" fill="#324B6E" font-size="8.6" font-weight="600" text-anchor="middle">Cll 76 #20-26 (~60 m)</text>
+        </g>
+
+        <!-- PARKING P2: ZONAS DE PARQUEO PAGO -->
+        <g transform="translate(724, 345)">
+          <rect x="-17" y="-17" width="34" height="34" rx="8" fill="#1F6FEB" stroke="#FFFFFF" stroke-width="2" />
+          <text x="0" y="5" fill="#FFFFFF" font-size="13.5" font-weight="900" text-anchor="middle">P2</text>
+          <rect x="-64" y="-50" width="138" height="29" rx="5" fill="#EBF3FF" stroke="#1F6FEB" stroke-width="1.2" />
+          <text x="5" y="-32" fill="#0F4AA6" font-size="9" font-weight="800" text-anchor="middle">Parqueo Pago en Vía</text>
+        </g>
+
+        <!-- PARKING P3: LOTES AUXILIARES SAN FELIPE -->
+        <g transform="translate(730, 480)">
+          <rect x="-17" y="-17" width="34" height="34" rx="8" fill="#1F6FEB" stroke="#FFFFFF" stroke-width="2" />
+          <text x="0" y="5" fill="#FFFFFF" font-size="13.5" font-weight="900" text-anchor="middle">P3</text>
+          <rect x="24" y="-16" width="170" height="32" rx="5" fill="#EBF3FF" stroke="#1F6FEB" stroke-width="1.2" />
+          <text x="109" y="-2" fill="#0F4AA6" font-size="9" font-weight="800" text-anchor="middle">Lotes Circuito San Felipe</text>
+          <text x="109" y="10" fill="#324B6E" font-size="8.2" font-weight="600" text-anchor="middle">Refuerzo ferias (~250 m)</text>
+        </g>
+
+        <!-- CULTURAL GALLERIES (GOLD MARKERS) -->
+        <g transform="translate(611, 415)">
+          <circle cx="0" cy="0" r="14" fill="#9A7324" stroke="#FFF" stroke-width="2" />
+          <text x="0" y="4" fill="#FFF" font-size="10" font-weight="900" text-anchor="middle">G1</text>
+          <rect x="-165" y="-17" width="144" height="34" rx="5" fill="#FFF8EA" stroke="#9A7324" stroke-width="1.2" />
+          <text x="-93" y="-3" fill="#63470F" font-size="9.2" font-weight="800" text-anchor="middle">Casa San Felipe</text>
+          <text x="-93" y="10" fill="#78633C" font-size="8.2" font-weight="600" text-anchor="middle">Cll 75 # 22-40 (arte + gastr.)</text>
+        </g>
+        <g transform="translate(550, 520)">
+          <circle cx="0" cy="0" r="13" fill="#9A7324" stroke="#FFF" stroke-width="2" />
+          <text x="0" y="4" fill="#FFF" font-size="9.5" font-weight="900" text-anchor="middle">G2</text>
+          <text x="-18" y="4" fill="#593F0A" font-size="9.2" font-weight="800" text-anchor="end">Galería Beta / SGR</text>
+        </g>
+        <g transform="translate(650, 622)">
+          <circle cx="0" cy="0" r="13" fill="#9A7324" stroke="#FFF" stroke-width="2" />
+          <text x="0" y="4" fill="#FFF" font-size="9.5" font-weight="900" text-anchor="middle">G3</text>
+          <text x="20" y="4" fill="#593F0A" font-size="9.2" font-weight="800">Instituto de Visión · 12:00</text>
+        </g>
+        <g transform="translate(520, 680)">
+          <circle cx="0" cy="0" r="13" fill="#9A7324" stroke="#FFF" stroke-width="2" />
+          <text x="0" y="4" fill="#FFF" font-size="9.5" font-weight="900" text-anchor="middle">G4</text>
+          <rect x="18" y="-12" width="162" height="24" rx="4" fill="#FFF8EA" stroke="#9A7324" stroke-width="1" />
+          <text x="99" y="4" fill="#593F0A" font-size="9" font-weight="800" text-anchor="middle">Espacio KB · Elvira Moreno</text>
+        </g>
+
+        <!-- COMPETITOR / ECOSYSTEM MARKERS -->
+        <!-- Coffee Competitors (interior Cra 22) -->
+        <g transform="translate(611, 560)">
+          <rect x="-12" y="-12" width="24" height="24" rx="5" fill="#7D4A2A" stroke="#FFF" stroke-width="1.8" />
+          <text x="0" y="4" fill="#FFF" font-size="10" font-weight="900" text-anchor="middle">C</text>
+          <rect x="18" y="-14" width="170" height="28" rx="5" fill="#F9EEE5" stroke="#7D4A2A" stroke-width="1.1" />
+          <text x="103" y="4" fill="#5C331A" font-size="8.8" font-weight="800" text-anchor="middle">Cafés internos Cra 22 (sin Cll 76)</text>
+        </g>
+
+        <!-- Barbershop Competitors (Cra 24 / 70A + Chapinero) -->
+        <g transform="translate(371, 792)">
+          <rect x="-12" y="-12" width="24" height="24" rx="5" fill="#7A3248" stroke="#FFF" stroke-width="1.8" />
+          <text x="0" y="4" fill="#FFF" font-size="10" font-weight="900" text-anchor="middle">B</text>
+          <rect x="18" y="-15" width="190" height="30" rx="5" fill="#FAECF0" stroke="#7A3248" stroke-width="1.1" />
+          <text x="113" y="-1" fill="#5E2033" font-size="8.8" font-weight="800" text-anchor="middle">Bikers Barber Club</text>
+          <text x="113" y="10" fill="#704150" font-size="7.8" font-weight="600" text-anchor="middle">Cra 24 #70A (~800 m · temática motos)</text>
+        </g>
+        <g transform="translate(1166, 480)">
+          <rect x="-12" y="-12" width="24" height="24" rx="5" fill="#7A3248" stroke="#FFF" stroke-width="1.8" />
+          <text x="0" y="4" fill="#FFF" font-size="10" font-weight="900" text-anchor="middle">B</text>
+          <text x="0" y="28" fill="#5E2033" font-size="8.8" font-weight="800" text-anchor="middle">Barberías cadena</text>
+          <text x="0" y="40" fill="#704150" font-size="8" font-weight="600" text-anchor="middle">Chapinero / Cra 13</text>
+        </g>
+
+        <!-- Automotive Cluster West (Opportunity + Traditional Competition) -->
+        <g transform="translate(187, 300)">
+          <rect x="-14" y="-14" width="28" height="28" rx="6" fill="#354450" stroke="#FFF" stroke-width="2" />
+          <text x="0" y="4" fill="#FFF" font-size="11" font-weight="900" text-anchor="middle">A</text>
+          <rect x="-112" y="22" width="224" height="44" rx="6" fill="#E8EEF2" stroke="#354450" stroke-width="1.2" />
+          <text x="0" y="39" fill="#22303B" font-size="9.5" font-weight="800" text-anchor="middle">Compraventas tradicionales</text>
+          <text x="0" y="53" fill="#465866" font-size="8.3" font-weight="600" text-anchor="middle">Baja experiencia · Sin café ni vitrina</text>
+        </g>
+        <g transform="translate(187, 485)">
+          <rect x="-14" y="-14" width="28" height="28" rx="6" fill="#2E6F5E" stroke="#FFF" stroke-width="2" />
+          <text x="0" y="4" fill="#FFF" font-size="11" font-weight="900" text-anchor="middle">T</text>
+          <rect x="-112" y="22" width="224" height="44" rx="6" fill="#E8F5F1" stroke="#2E6F5E" stroke-width="1.2" />
+          <text x="0" y="39" fill="#184C3E" font-size="9.5" font-weight="800" text-anchor="middle">Talleres, Peritaje &amp; Repuestos</text>
+          <text x="0" y="53" fill="#33695A" font-size="8.3" font-weight="600" text-anchor="middle">Red de aliados a 3 cuadras (sin stock propio)</text>
+        </g>
+        <g transform="translate(187, 670)">
+          <rect x="-14" y="-14" width="28" height="28" rx="6" fill="#2E6F5E" stroke="#FFF" stroke-width="2" />
+          <text x="0" y="4" fill="#FFF" font-size="11" font-weight="900" text-anchor="middle">D</text>
+          <rect x="-112" y="22" width="224" height="44" rx="6" fill="#E8F5F1" stroke="#2E6F5E" stroke-width="1.2" />
+          <text x="0" y="39" fill="#184C3E" font-size="9.5" font-weight="800" text-anchor="middle">Detailing, PPF &amp; Latonería</text>
+          <text x="0" y="53" fill="#33695A" font-size="8.3" font-weight="600" text-anchor="middle">Apoyo previo al alistamiento final BDP</text>
+        </g>
+
+        <!-- Dashed Synergy Arrows -->
+        <path d="M310 485 L790 264" fill="none" stroke="#2E6F5E" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrDark)" />
+        <path d="M625 415 L798 265" fill="none" stroke="#9A7324" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrDark)" />
+
+        <!-- Top-layer Cultural District Label Pill -->
+        <rect x="625" y="754" width="368" height="38" rx="8" fill="rgba(154,115,36,0.96)" stroke="#FFFFFF" stroke-width="1.5" />
+        <text x="809" y="778" fill="#FFFFFF" font-size="11.8" font-weight="800" text-anchor="middle" letter-spacing="0.9">DISTRITO CREATIVO SAN FELIPE · OPEN SAN FELIPE</text>
+      </svg>
+    </div>
+
+    <!-- SIDEBAR ANALYSIS -->
+    <div class="sidebar">
+      <div class="panel">
+        <h2>Convenciones del Mapa</h2>
+        <div class="legend-grid">
+          <div class="lg"><span class="dot" style="background:#263224;border:1.5px solid #C8A24E;">★</span>Nuestra Casa (76 #20C-08)</div>
+          <div class="lg"><span class="dot" style="background:#1F6FEB;">P</span>Parqueaderos Auxiliares</div>
+          <div class="lg"><span class="dot" style="background:#9A7324;">G</span>Galerías &amp; Open San Felipe</div>
+          <div class="lg"><span class="dot" style="background:#B5382A;">TM</span>TransMilenio Calle 76</div>
+          <div class="lg"><span class="dot" style="background:#7D4A2A;">C</span>Competencia Café</div>
+          <div class="lg"><span class="dot" style="background:#7A3248;">B</span>Competencia Barbería</div>
+          <div class="lg"><span class="dot" style="background:#354450;">A</span>Compraventas Tradicionales</div>
+          <div class="lg"><span class="dot" style="background:#2E6F5E;">T</span>Talleres / Aliados Técnicos</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Matriz de Competencia (Por Qué Ganamos)</h2>
+        <table>
+          <thead><tr><th>Vertical</th><th>Oferta Actual del Sector</th><th>Diferencial del Hub</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>Café Especial</strong></td>
+              <td>Locales escondidos en Cra 22, pico solo sábados.</td>
+              <td class="tag-win">Vitrina en Calle 76 + mármol negro + vasos/termos + cacao Samaná.</td>
+            </tr>
+            <tr>
+              <td><strong>Barbería + Moda</strong></td>
+              <td>Barberías de barrio o temáticas aisladas (Cra 24 / 13).</td>
+              <td class="tag-win">Eminencia en cristal + limpieza vapor + vitrina tenis/ropa/joyería.</td>
+            </tr>
+            <tr>
+              <td><strong>Vehículos Usados</strong></td>
+              <td>Compraventas frías en 7 de Agosto / Alcázares.</td>
+              <td class="tag-win">BDP con 3 fases visibles, historias reales y oficina en cristal.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h2>Parqueaderos Auxiliares &amp; Accesos</h2>
+        <table>
+          <thead><tr><th>Opción</th><th>Ubicación / Distancia</th><th>Uso Recomendado</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>P1 · Parque Fácil</strong></td>
+              <td>Cll 76 #20-26 (~60 m)</td>
+              <td>Convenio 1.ª hora para clientes BDP y Eminencia.</td>
+            </tr>
+            <tr>
+              <td><strong>P2 · Parqueo Pago</strong></td>
+              <td>Vías secundarias (~120 m)</td>
+              <td>Visitas rápidas a barra de café (pago por app).</td>
+            </tr>
+            <tr>
+              <td><strong>P3 · Lotes Circuito</strong></td>
+              <td>Cll 74–75 / Cra 22 (~250 m)</td>
+              <td>Absorción de tráfico en Ferias &amp; Open San Felipe.</td>
+            </tr>
+            <tr>
+              <td><strong>TM Calle 76</strong></td>
+              <td>Av. Caracas (~180 m)</td>
+              <td>Llegada rápida sin carro para visitantes de arte y equipo.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel" style="flex:1;">
+        <h2>Por Qué Calle 76 con 22 Es Una Bisagra Única</h2>
+        <ul class="bul-list">
+          <li><strong>Entorno Cultural (Sur):</strong> A 2 cuadras del eje artístico de la Cra 22 y <em>Open San Felipe</em> (+80 espacios en temporada ARTBO).</li>
+          <li><strong>Entorno Automotriz (Occidente):</strong> Alcázares y el 7 de Agosto quedan a 3 cuadras: tenemos talleres, repuestos y peritaje al lado para alistar carros sin costos logísticos altos.</li>
+          <li><strong>Flujo Diario (Calle 76):</strong> Semáforo frente al local que captura tráfico de oficina de Chapinero hacia el occidente todos los días, no solo fines de semana.</li>
+          <li><strong>Regla Interna:</strong> El carril izquierdo interior se reserva <strong>100% para los 3 carros de BDP</strong>; los clientes parquean en P1/P2/P3.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div><strong>BDP · EMINENCIA BARBER SHOP · ORIGEN &amp; ALQUIMIA</strong> · Análisis Geográfico y de Competencia — San Felipe, Bogotá D.C.</div>
+    <div>Fuentes referenciales: Distrito Creativo San Felipe, Zonas de Parqueo Pago Bogotá y corredor automotriz Alcázares / 7 de Agosto (ubicaciones aproximadas)</div>
+  </div>
+</div>
+</body>
+</html>

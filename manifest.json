@@ -1,0 +1,11 @@
+{
+  "name": "La 76 · Café, Carros & Estilo",
+  "short_name": "La 76 Hub",
+  "description": "Recorrido paso a paso por el proyecto compartido de Origen & Alquimia, BDP y Eminencia Barber Shop en Calle 76 # 20C-08, San Felipe, Bogotá.",
+  "start_url": "./app_movil.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#111710",
+  "theme_color": "#182117",
+  "lang": "es-CO"
+}

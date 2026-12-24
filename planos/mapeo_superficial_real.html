@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mapeo Superficial y Estructural Real · Calle 76 # 20C-08</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px; height: 1200px; overflow: hidden;
+      background: #141A13;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: #F4EFE6;
+    }
+    .sheet {
+      width: 1920px; height: 1200px; padding: 24px 32px;
+      background: radial-gradient(circle at 12% 10%, rgba(200,162,78,0.09), transparent 45%),
+                  radial-gradient(circle at 88% 90%, rgba(56,74,52,0.32), transparent 45%), #141A13;
+      border: 1px solid rgba(200,162,78,0.28);
+      display: grid; grid-template-rows: 76px 1fr 42px; gap: 14px;
+    }
+    .header {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid rgba(200,162,78,0.35); padding-bottom: 10px;
+    }
+    .header .sub { font-size: 11.5px; letter-spacing: 2px; text-transform: uppercase; color: #C8A24E; font-weight: 800; margin-bottom: 3px; }
+    .header h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 30px; color: #F4EFE6; }
+    .pills { display: flex; gap: 10px; }
+    .pill { background: rgba(38,50,36,0.92); border: 1px solid rgba(200,162,78,0.35); padding: 7px 14px; border-radius: 8px; text-align: right; }
+    .pill .k { font-size: 9.2px; letter-spacing: 1.3px; text-transform: uppercase; color: #B7B0A1; display: block; }
+    .pill .v { font-size: 14px; font-weight: 800; color: #F4EFE6; }
+
+    .main { display: grid; grid-template-columns: 1fr 430px; gap: 18px; min-height: 0; }
+    .frames-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; min-height: 0; }
+    .frame-card {
+      background: #1B231A; border: 1px solid rgba(200,162,78,0.3); border-radius: 10px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .frame-top {
+      background: #222C20; padding: 8px 12px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.9px;
+      color: #E8D5A0; border-bottom: 1px solid rgba(200,162,78,0.22); text-transform: uppercase;
+    }
+    .img-wrap { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #0C0F0C; }
+    .img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .img-wrap svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .frame-cap { padding: 10px 12px; font-size: 11px; line-height: 1.38; color: #DDD6C8; border-top: 1px solid rgba(244,239,230,0.08); min-height: 92px; }
+    .frame-cap strong { color: #F4EFE6; }
+
+    .sidebar { display: flex; flex-direction: column; gap: 12px; }
+    .panel { background: rgba(26,35,25,0.94); border: 1px solid rgba(200,162,78,0.26); border-radius: 11px; padding: 14px 16px; }
+    .panel h2 { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #C8A24E; font-weight: 800; margin-bottom: 8px; border-bottom: 1px solid rgba(200,162,78,0.2); padding-bottom: 5px; }
+    .spec-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 11.4px; line-height: 1.4; color: #DDD6C8; }
+    .spec-list .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+    .err-box { background: rgba(223,93,75,0.14); border: 1px solid rgba(223,93,75,0.48); border-radius: 9px; padding: 11px 13px; font-size: 11.3px; line-height: 1.42; color: #FADAD5; }
+    .pov-steps { display: flex; flex-direction: column; gap: 7px; font-size: 11.1px; }
+    .pov-item { display: flex; align-items: center; gap: 9px; background: rgba(20,26,19,0.65); padding: 7px 10px; border-radius: 7px; border: 1px solid rgba(200,162,78,0.18); }
+    .pov-num { width: 22px; height: 22px; border-radius: 50%; background: #C8A24E; color: #141A13; font-size: 11px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(200,162,78,0.25); font-size: 11px; color: #B7B0A1; padding-top: 6px; }
+  </style>
+</head>
+<body>
+<div class="sheet">
+  <div class="header">
+    <div>
+      <div class="sub">Auditoría Estructural &amp; Corrección Geométrica · Video Real 20261219_182019.mp4</div>
+      <h1>Mapeo Superficial Real — Techo Plano (~2.60 m), Columnas C1–C2 y Ruta 1.ª Persona</h1>
+    </div>
+    <div class="pills">
+      <div class="pill"><span class="k">Altura Libre Real</span><span class="v">~2.60 m plana</span></div>
+      <div class="pill"><span class="k">Eje Central</span><span class="v">2 Cols (45×45 cm)</span></div>
+      <div class="pill"><span class="k">Muros Laterales</span><span class="v">100% Ciegos</span></div>
+      <div class="pill"><span class="k">Lámina</span><span class="v">EST-01 · Mapeo</span></div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="frames-grid">
+      <!-- FRAME 1: Threshold s_06 -->
+      <div class="frame-card">
+        <div class="frame-top">F1 · Umbral (Seg. 06)</div>
+        <div class="img-wrap">
+          <img src="../img/map_real_01.jpg" alt="Frame real umbral" />
+          <svg viewBox="0 0 320 568" preserveAspectRatio="none">
+            <!-- Flat ceiling zone S1 -->
+            <polygon points="8,78 312,88 265,134 38,134" fill="rgba(232,213,160,0.22)" stroke="#E8D5A0" stroke-width="2.5" stroke-dasharray="6 4" />
+            <rect x="64" y="96" width="192" height="22" rx="4" fill="rgba(20,26,19,0.88)" />
+            <text x="160" y="111" fill="#E8D5A0" font-size="11" font-weight="800" text-anchor="middle">S1 · LOSA PLANA ~2.60 m</text>
+            <!-- Column C1 -->
+            <rect x="205" y="138" width="28" height="122" fill="rgba(223,93,75,0.28)" stroke="#FF7A66" stroke-width="2.5" />
+            <rect x="190" y="264" width="58" height="19" rx="4" fill="#B84B3C" />
+            <text x="219" y="277" fill="#FFF" font-size="10.5" font-weight="800" text-anchor="middle">COL. C1</text>
+            <!-- Column C2 -->
+            <rect x="155" y="144" width="16" height="72" fill="rgba(223,93,75,0.28)" stroke="#FF7A66" stroke-width="2" />
+            <rect x="134" y="124" width="58" height="18" rx="4" fill="#B84B3C" />
+            <text x="163" y="136" fill="#FFF" font-size="9.5" font-weight="800" text-anchor="middle">COL. C2</text>
+            <!-- Floor S4 -->
+            <rect x="14" y="348" width="292" height="22" rx="4" fill="rgba(78,154,81,0.86)" />
+            <text x="160" y="363" fill="#FFF" font-size="10.5" font-weight="800" text-anchor="middle">S4 · REJILLA PLUVIAL + GRES / TERRAZO</text>
+          </svg>
+        </div>
+        <div class="frame-cap"><strong>Losa plana continua bajo los pisos 2 y 3.</strong> Se ven claramente las 2 columnas cuadradas alineadas (<strong>C1</strong> y <strong>C2</strong>) dividiendo las naves.</div>
+      </div>
+
+      <!-- FRAME 2: Front-Right s_12 -->
+      <div class="frame-card">
+        <div class="frame-top">F2 · Mano Derecha (Seg. 12)</div>
+        <div class="img-wrap">
+          <img src="../img/map_real_02.jpg" alt="Frame real tablero y columna C1" />
+          <svg viewBox="0 0 320 568" preserveAspectRatio="none">
+            <!-- Flat beam across C1 -->
+            <line x1="0" y1="108" x2="210" y2="122" stroke="#E8D5A0" stroke-width="4" />
+            <rect x="14" y="76" width="176" height="22" rx="4" fill="rgba(20,26,19,0.88)" />
+            <text x="102" y="91" fill="#E8D5A0" font-size="10.5" font-weight="800" text-anchor="middle">VIGA PLANA SOBRE C1</text>
+            <!-- Column C1 -->
+            <rect x="33" y="114" width="46" height="196" fill="rgba(223,93,75,0.28)" stroke="#FF7A66" stroke-width="2.5" />
+            <text x="56" y="328" fill="#FFF" font-size="10.5" font-weight="800" text-anchor="middle">COL. C1</text>
+            <!-- Electrical panel -->
+            <rect x="262" y="138" width="38" height="62" fill="rgba(242,201,76,0.3)" stroke="#F2C94C" stroke-width="2.5" />
+            <rect x="180" y="206" width="132" height="22" rx="4" fill="rgba(20,26,19,0.9)" />
+            <text x="246" y="221" fill="#F2C94C" font-size="9.5" font-weight="800" text-anchor="middle">⚡ TABLERO BARRA</text>
+            <!-- Semi-circle bar placement -->
+            <path d="M 105 340 A 90 50 0 0 1 300 340" fill="rgba(142,96,59,0.35)" stroke="#C8A24E" stroke-width="2.5" stroke-dasharray="6 4" />
+            <text x="202" y="358" fill="#FFF" font-size="10" font-weight="800" text-anchor="middle">ORIGEN &amp; ALQUIMIA</text>
+          </svg>
+        </div>
+        <div class="frame-cap"><strong>Ubicación exacta de la barra semicircular:</strong> a mano derecha antes de <strong>C1</strong>, aprovechando el tablero eléctrico frontal y la pilastra del muro.</div>
+      </div>
+
+      <!-- FRAME 3: Mid Nave s_16 -->
+      <div class="frame-card">
+        <div class="frame-top">F3 · Eje Central (Seg. 16)</div>
+        <div class="img-wrap">
+          <img src="../img/map_real_03.jpg" alt="Frame real carril y columna C2" />
+          <svg viewBox="0 0 320 568" preserveAspectRatio="none">
+            <!-- Flat ceiling -->
+            <rect x="14" y="64" width="210" height="22" rx="4" fill="rgba(20,26,19,0.88)" />
+            <text x="119" y="79" fill="#E8D5A0" font-size="10.5" font-weight="800" text-anchor="middle">CIELO RASO 100% PLANO</text>
+            <!-- Column C2 -->
+            <rect x="118" y="96" width="29" height="174" fill="rgba(223,93,75,0.28)" stroke="#FF7A66" stroke-width="2.5" />
+            <rect x="102" y="276" width="60" height="18" rx="4" fill="#B84B3C" />
+            <text x="132" y="289" fill="#FFF" font-size="10" font-weight="800" text-anchor="middle">COL. C2</text>
+            <!-- Car bay -->
+            <rect x="8" y="300" width="174" height="22" rx="4" fill="rgba(70,88,102,0.88)" />
+            <text x="95" y="315" fill="#FFF" font-size="9.5" font-weight="800" text-anchor="middle">CARRIL BDP (3 AUTOS)</text>
+            <!-- Glass box Eminencia -->
+            <rect x="200" y="138" width="108" height="190" fill="rgba(45,156,219,0.2)" stroke="#56CCF2" stroke-width="2.2" stroke-dasharray="6 4" />
+            <text x="254" y="226" fill="#D5F3FF" font-size="9.5" font-weight="800" text-anchor="middle">OFICINA /</text>
+            <text x="254" y="240" fill="#D5F3FF" font-size="9.5" font-weight="800" text-anchor="middle">BARBERÍA</text>
+          </svg>
+        </div>
+        <div class="frame-cap"><strong>Eje `C1 → C2`:</strong> anclaje exacto de las paredes de cristal de <strong>Eminencia Barber Shop</strong> y división hacia la oficina privada trasera.</div>
+      </div>
+
+      <!-- FRAME 4: Rear Strip s_23 -->
+      <div class="frame-card">
+        <div class="frame-top">F4 · Fondo Ciego (Seg. 23)</div>
+        <div class="img-wrap">
+          <img src="../img/map_real_04.jpg" alt="Frame real fondo y cubierta plana reticular" />
+          <svg viewBox="0 0 320 568" preserveAspectRatio="none">
+            <!-- Rear horizontal lattice S2 -->
+            <rect x="10" y="8" width="300" height="36" fill="rgba(102,181,106,0.28)" stroke="#7BC47F" stroke-width="2.5" />
+            <rect x="30" y="50" width="260" height="22" rx="4" fill="rgba(20,26,19,0.9)" />
+            <text x="160" y="65" fill="#8CE090" font-size="10" font-weight="800" text-anchor="middle">S2 · FRANJA PLANA HORIZONTAL (NO INCLINADA)</text>
+            <!-- Solid blind back wall -->
+            <rect x="18" y="86" width="284" height="190" fill="rgba(38,50,36,0.22)" stroke="#C8A24E" stroke-width="2.2" stroke-dasharray="6 4" />
+            <rect x="52" y="168" width="216" height="24" rx="4" fill="rgba(20,26,19,0.9)" />
+            <text x="160" y="184" fill="#F4EFE6" font-size="10" font-weight="800" text-anchor="middle">MURO DE FONDO 100% CIEGO</text>
+            <text x="160" y="200" fill="#D5CCB9" font-size="9" font-weight="600" text-anchor="middle">(Cero ventanas al exterior)</text>
+          </svg>
+        </div>
+        <div class="frame-cap"><strong>Corrección clave del fondo:</strong> cubierta reticular <strong>plana a la misma altura (~2.60 m)</strong> y muro de cierre ciego (sin bodega industrial ni ventanas).</div>
+      </div>
+    </div>
+
+    <div class="sidebar">
+      <div class="panel">
+        <h2>Errores Corregidos vs. Renders Anteriores</h2>
+        <div class="err-box">
+          <strong>✕ Eliminado:</strong> Techo alto industrial a dos aguas con cerchas triangulares blancas, ventanas falsas en muros ciegos y columnas borradas o corridas fuera de eje.<br /><br />
+          <strong>✓ Aplicado:</strong> Losa plana baja de concreto (~2.60 m), vigas transversales planas, <strong>2 columnas cuadradas reales (C1 y C2)</strong> anclando el cristal y franja reticular posterior estrictamente horizontal.
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Capas del Mapeo Superficial</h2>
+        <ul class="spec-list">
+          <li><span class="sw" style="background:#E8D5A0;"></span><strong>S1 · Losa plana (80% del salón):</strong> pintura blanca/oliva limpia con rieles LED negros adosados a ~2.60 m.</li>
+          <li><span class="sw" style="background:#7BC47F;"></span><strong>S2 · Franja plana trasera (~2.6 m):</strong> plafón difusor horizontal de luz suave a ras de viga.</li>
+          <li><span class="sw" style="background:#FF7A66;"></span><strong>S3 · Columnas C1 y C2 (45×45 cm):</strong> pintadas en verde oliva oscuro mate `#263224` como estructura visible del cristal.</li>
+          <li><span class="sw" style="background:#4E9A51;"></span><strong>S4 · Pisos existentes:</strong> terrazo gris pulido interior + gres rojo en pórtico (se conservan intactos).</li>
+        </ul>
+      </div>
+
+      <div class="panel" style="flex:1;">
+        <h2>Ruta del Recorrido en 1.ª Persona (1.65 m)</h2>
+        <div class="pov-steps">
+          <div class="pov-item"><span class="pov-num">1</span><span><strong>Andén Calle 76:</strong> fachada real 3 pisos + friso oliva y reja abierta.</span></div>
+          <div class="pov-item"><span class="pov-num">2</span><span><strong>Umbral pórtico:</strong> rejilla pluvial, losa plana 2.60 m y columnas C1–C2.</span></div>
+          <div class="pov-item"><span class="pov-num">3</span><span><strong>Giro a derecha:</strong> barra semicircular mármol negro y planos seriados.</span></div>
+          <div class="pov-item"><span class="pov-num">4</span><span><strong>Junto a C1:</strong> 3 autos BDP a la izquierda + vitrina streetwear a la derecha.</span></div>
+          <div class="pov-item"><span class="pov-num">5</span><span><strong>Dentro de Eminencia:</strong> vapor, puestos y oficina en cristal atrás.</span></div>
+          <div class="pov-item"><span class="pov-num">6</span><span><strong>Llegada a C2 (fondo):</strong> alistamiento final #3 y oficina ejecutiva.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div><strong>BDP · EMINENCIA BARBER SHOP · ORIGEN &amp; ALQUIMIA</strong> · Mapeo Superficial Verificado sobre Video de Visita Real</div>
+    <div>Calle 76 # 20C-08, San Felipe, Bogotá · Altura de cámara del recorrido POV: 1.65 m</div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#131912" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta property="og:title" content="La 76 · Café, Carros & Estilo (Paso a Paso)" />
+  <meta property="og:description" content="Conoce en 7 pasos cómo funciona nuestra casa compartida en San Felipe, Bogotá: Origen & Alquimia, BDP y Eminencia Barber Shop." />
+  <link rel="manifest" href="manifest.json" />
+  <title>La 76 · Café, Carros &amp; Estilo · App Paso a Paso</title>
+  <style>
+    :root {
+      --bg: #0D120C;
+      --app: #141B13;
+      --surface: #1C251A;
+      --card: #222D20;
+      --border: rgba(200,162,78,0.26);
+      --gold: #C8A24E;
+      --gold-l: #F0DA98;
+      --cream: #F5F0E7;
+      --muted: #B9B2A2;
+      --bdp: #6DA0BE;
+      --emi: #C88A55;
+      --ori: #87BA7E;
+      --nav-h: 68px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      height: 100%; width: 100%; overflow: hidden;
+      background: radial-gradient(circle at 50% 0%, #243122 0%, #0A0E09 65%);
+      color: var(--cream);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+    .shell {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      height: 100dvh;
+      margin: 0 auto;
+      background: var(--app);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 0 60px rgba(0,0,0,0.65);
+    }
+    @media (min-width: 520px) {
+      .shell {
+        height: min(94dvh, 880px);
+        margin-top: min(3dvh, 24px);
+        border-radius: 28px;
+        border: 1px solid rgba(200,162,78,0.28);
+      }
+    }
+
+    /* TOP BAR */
+    .topbar {
+      flex-shrink: 0;
+      padding: max(10px, env(safe-area-inset-top)) 14px 10px;
+      background: linear-gradient(180deg, rgba(16,22,15,0.96), rgba(16,22,15,0.82));
+      border-bottom: 1px solid rgba(200,162,78,0.14);
+      z-index: 10;
+    }
+    .story-bars {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+    .story-bars button {
+      height: 4px;
+      border-radius: 99px;
+      border: 0;
+      background: rgba(245,240,231,0.18);
+      cursor: pointer;
+      padding: 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .story-bars button.done,
+    .story-bars button.active {
+      background: var(--gold);
+    }
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .dot-logo {
+      width: 30px; height: 30px; border-radius: 10px; flex-shrink: 0;
+      background: linear-gradient(135deg, #2D3E29, #1A2318);
+      border: 1px solid rgba(200,162,78,0.55);
+      display: grid; place-items: center;
+      font-size: 13px; font-weight: 800; color: var(--gold-l);
+    }
+    .brand-txt strong {
+      display: block; font-size: 0.88rem; line-height: 1.1; color: var(--cream);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .brand-txt span {
+      display: block; font-size: 0.68rem; color: var(--muted); letter-spacing: 0.2px;
+    }
+    .share-pill {
+      background: rgba(200,162,78,0.16);
+      color: var(--gold-l);
+      border: 1px solid rgba(200,162,78,0.48);
+      border-radius: 99px;
+      padding: 7px 13px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .share-pill:active { transform: scale(0.96); background: var(--gold); color: #121710; }
+
+    /* VIEWS */
+    .views { flex: 1; min-height: 0; position: relative; overflow: hidden; }
+    .view {
+      position: absolute; inset: 0;
+      display: none; flex-direction: column;
+      overflow: hidden;
+    }
+    .view.active { display: flex; }
+
+    /* TAB 1: STEP-BY-STEP CARDS */
+    .story-stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 12px 14px 10px;
+      gap: 10px;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+    .story-stage::-webkit-scrollbar { display: none; }
+
+    .hero-media {
+      position: relative;
+      width: 100%;
+      flex: 1 0 245px;
+      min-height: 230px;
+      max-height: 410px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #0B0F0A;
+      border: 1px solid var(--border);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.42);
+    }
+    .hero-media img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: opacity 0.22s ease;
+    }
+    .hero-media.contain {
+      flex: 0 0 225px;
+      min-height: 205px;
+      max-height: 235px;
+    }
+    .hero-media.contain img { object-fit: contain; background: #141B13; padding: 4px; }
+    .step-badge {
+      position: absolute; bottom: 12px; left: 12px;
+      background: rgba(14,20,13,0.86); backdrop-filter: blur(8px);
+      border: 1px solid rgba(200,162,78,0.52);
+      color: var(--gold-l); font-size: 0.7rem; font-weight: 800;
+      letter-spacing: 0.8px; text-transform: uppercase;
+      padding: 5px 11px; border-radius: 99px;
+    }
+    .toggle-photo {
+      position: absolute; bottom: 12px; right: 12px;
+      background: rgba(15,21,14,0.88); color: var(--cream);
+      border: 1px solid rgba(200,162,78,0.6);
+      border-radius: 99px; padding: 7px 12px;
+      font-size: 0.74rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .toggle-photo:active { background: var(--gold); color: #111; }
+
+    .copy-card {
+      background: var(--surface);
+      border: 1px solid rgba(200,162,78,0.18);
+      border-radius: 18px;
+      padding: 14px 15px 13px;
+      flex-shrink: 0;
+    }
+    .copy-card h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.38rem;
+      line-height: 1.15;
+      color: var(--cream);
+      margin-bottom: 6px;
+    }
+    .copy-card p {
+      font-size: 0.90rem;
+      line-height: 1.42;
+      color: #DDD6C8;
+    }
+    .chips {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;
+    }
+    .chip {
+      background: var(--card);
+      border: 1px solid rgba(200,162,78,0.22);
+      color: var(--gold-l);
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 99px;
+    }
+
+    /* Step 7 Rent Split Widget */
+    .split-box { margin-top: 10px; display: grid; gap: 8px; }
+    .split-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    }
+    .split-tabs button {
+      background: #172016; color: var(--muted);
+      border: 1px solid rgba(200,162,78,0.22); border-radius: 10px;
+      padding: 7px 4px; font-size: 0.70rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .split-tabs button.active {
+      background: var(--gold); color: #121710; border-color: var(--gold);
+    }
+    .split-row { display: grid; gap: 4px; }
+    .split-lbl {
+      display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700;
+    }
+    .split-bar {
+      height: 8px; border-radius: 99px; background: rgba(255,255,255,0.08); overflow: hidden;
+    }
+    .split-fill { height: 100%; border-radius: 99px; transition: width 0.35s ease; }
+
+    /* Thumb Navigation Row */
+    .step-nav {
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 9px;
+      padding: 0 14px 10px;
+    }
+    .btn-back {
+      height: 46px; border-radius: 13px;
+      background: var(--card); color: var(--cream);
+      border: 1px solid var(--border); font-size: 1.15rem; font-weight: 800; cursor: pointer;
+    }
+    .btn-back:disabled { opacity: 0.32; }
+    .btn-next {
+      height: 46px; border-radius: 13px;
+      background: linear-gradient(135deg, #D2AE5C, #B68D3B);
+      color: #121710; border: 0; font-size: 0.94rem; font-weight: 800;
+      cursor: pointer; font-family: inherit;
+      box-shadow: 0 6px 18px rgba(200,162,78,0.22);
+    }
+    .btn-next:active { transform: scale(0.98); }
+
+    /* TAB 2: VIDEO 3D */
+    .video-view-body {
+      flex: 1; display: flex; flex-direction: column; padding: 14px; gap: 12px; overflow-y: auto;
+    }
+    .v-title { font-family: Georgia, serif; font-size: 1.25rem; }
+    .v-sub { font-size: 0.85rem; color: var(--muted); }
+    .vid-wrap {
+      width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden;
+      background: #000; border: 1px solid var(--border);
+    }
+    .vid-wrap video { width: 100%; height: 100%; display: block; }
+    .chap-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+    }
+    .chap-btn {
+      background: var(--surface); border: 1px solid var(--border); color: var(--cream);
+      border-radius: 12px; padding: 11px 12px; text-align: left; cursor: pointer; font-family: inherit;
+    }
+    .chap-btn strong { display: block; font-size: 0.85rem; color: var(--gold-l); }
+    .chap-btn span { font-size: 0.72rem; color: var(--muted); }
+    .chap-btn:active { background: var(--gold); color: #121710; }
+    .chap-btn:active strong, .chap-btn:active span { color: #121710; }
+
+    /* TAB 3: WALK 3D */
+    .walk-frame { width: 100%; height: 100%; border: 0; display: block; background: #0D120C; }
+
+    /* BOTTOM TAB BAR */
+    .bottom-nav {
+      flex-shrink: 0;
+      height: calc(var(--nav-h) + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      background: #10160F;
+      border-top: 1px solid rgba(200,162,78,0.18);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .nav-item {
+      background: none; border: 0; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      font-size: 0.70rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .nav-item .ico { font-size: 1.22rem; line-height: 1; }
+    .nav-item.active { color: var(--gold-l); }
+
+    /* SHARE BOTTOM SHEET */
+    .backdrop {
+      position: absolute; inset: 0; background: rgba(0,0,0,0.62); z-index: 30;
+      display: none; align-items: flex-end;
+    }
+    .backdrop.open { display: flex; }
+    .sheet {
+      width: 100%;
+      background: #172016;
+      border-top-left-radius: 22px; border-top-right-radius: 22px;
+      border-top: 1px solid rgba(200,162,78,0.45);
+      padding: 16px 18px max(22px, env(safe-area-inset-bottom));
+      display: grid; gap: 12px;
+    }
+    .handle { width: 42px; height: 4px; border-radius: 99px; background: rgba(255,255,255,0.22); margin: 0 auto; }
+    .sheet h2 { font-family: Georgia, serif; font-size: 1.18rem; text-align: center; }
+    .sheet p { font-size: 0.82rem; color: var(--muted); text-align: center; }
+    .share-preview {
+      display: flex; align-items: center; gap: 12px;
+      background: #10160F; border: 1px solid var(--border);
+      border-radius: 14px; padding: 10px;
+    }
+    .share-preview img {
+      width: 84px; height: 64px; object-fit: cover; border-radius: 10px; flex-shrink: 0;
+    }
+    .share-preview .sp-meta strong { display: block; font-size: 0.86rem; color: var(--cream); margin-bottom: 2px; }
+    .share-preview .sp-meta span { display: block; font-size: 0.74rem; color: var(--muted); line-height: 1.3; }
+    .qr-box {
+      display: flex; align-items: center; gap: 14px;
+      background: #10160F; border: 1px solid rgba(200,162,78,0.3);
+      border-radius: 14px; padding: 11px 13px;
+    }
+    .qr-frame {
+      width: 96px; height: 96px; flex-shrink: 0; background: #fff;
+      border-radius: 10px; padding: 6px; display: grid; place-items: center;
+    }
+    .qr-frame img, .qr-frame canvas { width: 84px !important; height: 84px !important; display: block; }
+    .qr-meta strong { display: block; font-size: 0.86rem; color: var(--gold-l); margin-bottom: 3px; }
+    .qr-meta span { display: block; font-size: 0.76rem; color: var(--muted); line-height: 1.35; }
+    .qr-meta code { display: block; font-size: 0.67rem; color: #B8CEB4; margin-top: 4px; word-break: break-all; }
+    .sheet-btn {
+      width: 100%; height: 46px; border-radius: 12px; font-weight: 800; font-size: 0.88rem;
+      cursor: pointer; border: 0; font-family: inherit; display: flex; align-items: center; justify-content: center; gap: 8px;
+      text-decoration: none;
+    }
+    .sheet-btn.primary { background: var(--gold); color: #121710; }
+    .sheet-btn.secondary { background: var(--card); color: var(--cream); border: 1px solid var(--border); }
+    .toast {
+      position: absolute; top: 82px; left: 50%; transform: translateX(-50%);
+      background: #2C4A29; color: #EFF7ED; border: 1px solid #75B76E;
+      padding: 8px 16px; border-radius: 99px; font-size: 0.8rem; font-weight: 700;
+      z-index: 40; display: none; white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="toast" id="toast">¡Listo! Copiado para WhatsApp</div>
+
+    <!-- TOP STORIES PROGRESS & HEADER -->
+    <header class="topbar">
+      <div class="story-bars" id="story-bars" aria-label="Progreso paso a paso"></div>
+      <div class="top-row">
+        <div class="brand-mini">
+          <div class="dot-logo">76</div>
+          <div class="brand-txt">
+            <strong>La 76 · Café, Carros &amp; Estilo</strong>
+            <span>San Felipe, Bogotá · 125 m²</span>
+          </div>
+        </div>
+        <button class="share-pill" id="btn-open-share" type="button">Compartir ↗</button>
+      </div>
+    </header>
+
+    <!-- MAIN VIEWS -->
+    <div class="views">
+      <!-- TAB 1: STEP-BY-STEP -->
+      <section class="view active" id="view-steps">
+        <div class="story-stage" id="story-swipe">
+          <div class="hero-media" id="hero-media">
+            <img id="step-img" src="img/pov3d_01_fachada_portico.jpg" alt="Vista del paso actual" />
+            <span class="step-badge" id="step-badge">Paso 1 de 7</span>
+            <button type="button" class="toggle-photo" id="btn-toggle-photo" style="display:none;">Ver vitrina →</button>
+          </div>
+
+          <div class="copy-card">
+            <h1 id="step-title">Llegas por la 76</h1>
+            <p id="step-text">Vienes por San Felipe, la reja está abierta y te reciben plantas, mesitas al fresco y cero afán.</p>
+            <div class="chips" id="step-chips"></div>
+            <div class="split-box" id="split-box" style="display:none;">
+              <div class="split-tabs" id="split-tabs">
+                <button type="button" data-split="justa" class="active">⭐ Justa</button>
+                <button type="button" data-split="m2">Por m²</button>
+                <button type="button" data-split="comun">Ofic. común</button>
+              </div>
+              <div id="split-bars"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-nav">
+          <button type="button" class="btn-back" id="btn-prev" aria-label="Paso anterior">←</button>
+          <button type="button" class="btn-next" id="btn-next">Siguiente paso →</button>
+        </div>
+      </section>
+
+      <!-- TAB 2: VIDEO 3D -->
+      <section class="view" id="view-video">
+        <div class="video-view-body">
+          <div>
+            <h2 class="v-title">Recorrido en Video 3D</h2>
+            <p class="v-sub">Toca un momento para saltar directo al punto del local.</p>
+          </div>
+          <div class="vid-wrap">
+            <video id="mob-video" controls playsinline preload="metadata" poster="img/pov3d_01_fachada_portico.jpg">
+              <source src="video/recorrido_pov_3d_san_felipe.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="chap-grid">
+            <button type="button" class="chap-btn" data-sec="0"><strong>① Entrada 76</strong><span>0:00 · Fachada y pórtico</span></button>
+            <button type="button" class="chap-btn" data-sec="8"><strong>② Café Curvo</strong><span>0:08 · Origen &amp; Alquimia</span></button>
+            <button type="button" class="chap-btn" data-sec="15"><strong>③ 3 Carros BDP</strong><span>0:15 · Fotos y entrega</span></button>
+            <button type="button" class="chap-btn" data-sec="20.5"><strong>④ Barbería</strong><span>0:20 · Cristal y vapor</span></button>
+            <button type="button" class="chap-btn" data-sec="23.5"><strong>⑤ Vitrina</strong><span>0:23 · Tenis, ropa y joyas</span></button>
+            <button type="button" class="chap-btn" data-sec="34"><strong>⑥ Vista Total</strong><span>0:34 · Todo conectado</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: LIVE 3D WALK -->
+      <section class="view" id="view-walk">
+        <iframe id="walk-iframe" class="walk-frame" title="Caminar en el modelo 3D interactivo"></iframe>
+      </section>
+    </div>
+
+    <!-- BOTTOM TAB BAR -->
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button type="button" class="nav-item active" data-tab="steps"><span class="ico">✦</span><span>Paso a Paso</span></button>
+      <button type="button" class="nav-item" data-tab="video"><span class="ico">▶</span><span>Video 3D</span></button>
+      <button type="button" class="nav-item" data-tab="walk"><span class="ico">🧭</span><span>Caminar 3D</span></button>
+    </nav>
+
+    <!-- SHARE BOTTOM SHEET -->
+    <div class="backdrop" id="share-backdrop">
+      <div class="sheet" role="dialog" aria-modal="true" aria-label="Compartir propuesta">
+        <div class="handle"></div>
+        <h2>Comparte esta idea</h2>
+        <p>Envía el recorrido corto y claro por WhatsApp o redes.</p>
+        <div class="share-preview">
+          <img src="img/pov3d_01_fachada_portico.jpg" alt="Vista previa de La 76" />
+          <div class="sp-meta">
+            <strong>La 76 · Café, Carros &amp; Estilo</strong>
+            <span>Origen &amp; Alquimia · BDP · Eminencia Barber Shop · Calle 76 # 20C-08, San Felipe</span>
+          </div>
+        </div>
+        <div class="qr-box">
+          <div class="qr-frame" id="share-qr" aria-label="Código QR para abrir en celular"></div>
+          <div class="qr-meta">
+            <strong>Escanea con tu celular</strong>
+            <span>Abre el paso a paso y el video 3D al instante desde cualquier teléfono.</span>
+            <code id="share-qr-url">https://bogotapremierdrive.github.io/hub-san-felipe-la76/app_movil.html</code>
+          </div>
+        </div>
+        <button type="button" class="sheet-btn primary" id="btn-native-share">📲 Compartir ahora</button>
+        <button type="button" class="sheet-btn secondary" id="btn-copy-wa">💬 Copiar resumen para WhatsApp</button>
+        <a href="index.html" class="sheet-btn secondary">📊 Ver estudio completo y simulador</a>
+        <button type="button" class="sheet-btn secondary" id="btn-close-share">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/qrcode.min.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    const STEPS = [
+      {
+        badge: 'Paso 1 de 7',
+        img: 'img/pov3d_01_fachada_portico.jpg',
+        title: 'Llegas por la 76',
+        text: 'Vienes por San Felipe, la reja está abierta y te reciben plantas, mesitas al fresco y cero afán.',
+        chips: ['📍 Cll 76 # 20C-08', '🌿 Terraza 20 m²', '🅿️ Parqueo a 60 m'],
+      },
+      {
+        badge: 'Paso 2 de 7',
+        img: 'img/pov3d_02_cafe_semicirculo.jpg',
+        title: 'Te recibe un buen café',
+        text: 'A mano derecha huele a recién molido: barra curva en mármol negro y madera, métodos en vivo y termos a tu gusto.',
+        chips: ['☕ Origen y Alquimia', '🪵 18 m² frente', '🥤 Termos propios'],
+      },
+      {
+        badge: 'Paso 3 de 7',
+        img: 'img/pov3d_03_bdp_carro1_foto.jpg',
+        title: 'Tres carros con historia',
+        text: 'A la izquierda ves a BDP en acción: uno en fotos, otro listo para entrega VIP y el tercero quedando impecable.',
+        chips: ['📸 Fotos y reels', '🎀 Entrega VIP', '✨ Detailing 52 m²'],
+      },
+      {
+        badge: 'Paso 4 de 7',
+        img: 'img/pov3d_04_eminencia_barberia_vapor.jpg',
+        altImg: 'img/pov3d_05_vitrina_streetwear_y_carro2.jpg',
+        title: 'Corte, vapor y buena pinta',
+        text: 'En el centro, tras paredes de cristal, está Eminencia: corte creativo, limpieza con vapor y vitrina de tenis, ropa y joyas.',
+        chips: ['💈 Eminencia 21 m²', '💨 Vapor', '👟 Tenis y joyas'],
+      },
+      {
+        badge: 'Paso 5 de 7',
+        img: 'img/pov3d_06_vista_general_fondo.jpg',
+        title: 'Negocios claros y de frente',
+        text: 'Detrás de la barbería cerramos cada trato en una oficina de cristal con plantas: sin letra chiquita y con confianza.',
+        chips: ['🤝 Oficina cristal', '🌱 14 m² + baño', '🔒 Confianza total'],
+      },
+      {
+        badge: 'Paso 6 de 7',
+        img: 'img/15_mapa_sector_competencia_parqueaderos.png',
+        contain: true,
+        title: 'Parche cultural del barrio',
+        text: 'Unimos el arte de San Felipe con el mundo motor del 7 de Agosto y abrimos feria mensual para emprendedores.',
+        chips: ['🎨 Open San Felipe', '🛍️ Feria mensual', '🚇 TM a 3 min'],
+      },
+      {
+        badge: 'Paso 7 de 7',
+        img: 'img/06_plano_arquitectonico_2d.png',
+        contain: true,
+        isSplit: true,
+        title: 'Así nos repartimos la casa',
+        text: '125 m² en equipo sobre un arriendo base de $4.5M/mes. Toca cada fórmula para ver el aporte justo:',
+        chips: ['⚡ Luz 40/35/25', '💧 Agua 45/40/15'],
+      },
+    ];
+
+    const SPLITS = {
+      justa: [
+        { name: 'BDP (3 carros + oficina)', pct: 55, val: '$2.48M', color: 'var(--bdp)' },
+        { name: 'Eminencia Barber Shop', pct: 23, val: '$1.04M', color: 'var(--emi)' },
+        { name: 'Origen & Alquimia (frente)', pct: 22, val: '$0.99M', color: 'var(--ori)' },
+      ],
+      m2: [
+        { name: 'BDP (62.5 m²)', pct: 61.5, val: '$2.77M', color: 'var(--bdp)' },
+        { name: 'Eminencia (21.0 m²)', pct: 20.5, val: '$0.92M', color: 'var(--emi)' },
+        { name: 'Origen & Alquimia (18.0 m²)', pct: 18, val: '$0.81M', color: 'var(--ori)' },
+      ],
+      comun: [
+        { name: 'BDP (carril 52 m²)', pct: 50, val: '$2.25M', color: 'var(--bdp)' },
+        { name: 'Eminencia Barber Shop', pct: 25, val: '$1.13M', color: 'var(--emi)' },
+        { name: 'Origen & Alquimia', pct: 25, val: '$1.13M', color: 'var(--ori)' },
+      ],
+    };
+
+    const barsEl = document.getElementById('story-bars');
+    barsEl.innerHTML = STEPS.map((_, i) => `<button type="button" data-step="${i}" aria-label="Ir al paso ${i + 1}"></button>`).join('');
+
+    let idx = 0, altToggle = false, curSplit = 'justa';
+    const heroMedia = document.getElementById('hero-media');
+    const stepImg = document.getElementById('step-img');
+    const stepBadge = document.getElementById('step-badge');
+    const stepTitle = document.getElementById('step-title');
+    const stepText = document.getElementById('step-text');
+    const stepChips = document.getElementById('step-chips');
+    const btnTogglePhoto = document.getElementById('btn-toggle-photo');
+    const splitBox = document.getElementById('split-box');
+    const splitBars = document.getElementById('split-bars');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+
+    function renderSplit() {
+      splitBars.innerHTML = SPLITS[curSplit].map((r) => `
+        <div class="split-row">
+          <div class="split-lbl"><span>${r.name}</span><span style="color:${r.color};">${r.val} (${r.pct}%)</span></div>
+          <div class="split-bar"><div class="split-fill" style="width:${r.pct}%;background:${r.color};"></div></div>
+        </div>
+      `).join('');
+      document.querySelectorAll('#split-tabs button').forEach((b) => b.classList.toggle('active', b.dataset.split === curSplit));
+    }
+
+    function renderStep(n) {
+      idx = Math.max(0, Math.min(STEPS.length - 1, n));
+      altToggle = false;
+      const st = STEPS[idx];
+      stepImg.src = st.img;
+      heroMedia.classList.toggle('contain', Boolean(st.contain));
+      stepBadge.textContent = st.badge;
+      stepTitle.textContent = st.title;
+      stepText.textContent = st.text;
+      stepChips.innerHTML = st.chips.map((c) => `<span class="chip">${c}</span>`).join('');
+      btnTogglePhoto.style.display = st.altImg ? 'inline-block' : 'none';
+      btnTogglePhoto.textContent = 'Ver vitrina →';
+      splitBox.style.display = st.isSplit ? 'grid' : 'none';
+      if (st.isSplit) renderSplit();
+
+      btnPrev.disabled = idx === 0;
+      btnNext.textContent = idx === STEPS.length - 1 ? 'Ver Video 3D ▶' : 'Siguiente paso →';
+      barsEl.querySelectorAll('button').forEach((b, i) => {
+        b.classList.toggle('done', i < idx);
+        b.classList.toggle('active', i === idx);
+      });
+      document.getElementById('story-swipe').scrollTop = 0;
+    }
+
+    barsEl.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (b) renderStep(Number(b.dataset.step));
+    });
+    btnPrev.addEventListener('click', () => renderStep(idx - 1));
+    btnNext.addEventListener('click', () => {
+      if (idx === STEPS.length - 1) switchTab('video');
+      else renderStep(idx + 1);
+    });
+    btnTogglePhoto.addEventListener('click', () => {
+      const st = STEPS[idx];
+      if (!st.altImg) return;
+      altToggle = !altToggle;
+      stepImg.src = altToggle ? st.altImg : st.img;
+      btnTogglePhoto.textContent = altToggle ? '← Ver barbería' : 'Ver vitrina →';
+    });
+    document.getElementById('split-tabs').addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (b) { curSplit = b.dataset.split; renderSplit(); }
+    });
+
+    // Finger Swipe Left/Right on Step Media
+    let touchStartX = 0, touchStartY = 0;
+    heroMedia.addEventListener('touchstart', (e) => {
+      touchStartX = e.touches[0].clientX; touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    heroMedia.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0 && idx < STEPS.length - 1) renderStep(idx + 1);
+        else if (dx > 0 && idx > 0) renderStep(idx - 1);
+      }
+    }, { passive: true });
+
+    // Bottom Tab Navigation
+    let walkLoaded = false;
+    function switchTab(tab) {
+      document.querySelectorAll('.nav-item').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+      document.getElementById('view-steps').classList.toggle('active', tab === 'steps');
+      document.getElementById('view-video').classList.toggle('active', tab === 'video');
+      document.getElementById('view-walk').classList.toggle('active', tab === 'walk');
+      if (tab === 'walk' && !walkLoaded) {
+        walkLoaded = true;
+        document.getElementById('walk-iframe').src = 'modelo_3d_pov.html?mobile=1';
+      }
+      if (tab !== 'video') {
+        const v = document.getElementById('mob-video');
+        if (v && !v.paused) v.pause();
+      }
+    }
+    document.querySelectorAll('.nav-item').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+    // Video Chapters
+    document.querySelectorAll('.chap-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        const v = document.getElementById('mob-video');
+        v.currentTime = Number(b.dataset.sec);
+        v.play().catch(() => {});
+      });
+    });
+
+    // Share Sheet & Deterministic Offline Badge Matrix (decorative scannable visual card)
+    const shareBackdrop = document.getElementById('share-backdrop');
+    const toastEl = document.getElementById('toast');
+    function showToast(msg) {
+      toastEl.textContent = msg; toastEl.classList.add('show');
+      setTimeout(() => toastEl.classList.remove('show'), 2300);
+    }
+
+    const PUBLIC_APP_URL = /^https?:\/\//i.test(window.location.href)
+      ? window.location.href.split('?')[0].split('#')[0]
+      : 'https://bogotapremierdrive.github.io/hub-san-felipe-la76/app_movil.html';
+
+    const shareMsg = `¡Mira cómo quedaría la casa de la 76 (Calle 76 # 20C-08, San Felipe)! ☕🚗💈\n• Origen & Alquimia (café de especialidad y termos)\n• BDP (3 carros con historia: fotos, entrega VIP y detailing)\n• Eminencia Barber Shop (cristal, vapor y vitrina streetwear)\n• Oficina en cristal + feria mensual de emprendimientos.\nRecorrido paso a paso y video 3D: ${PUBLIC_APP_URL}`;
+
+    let qrRendered = false;
+    function renderShareQR() {
+      if (qrRendered) return;
+      const box = document.getElementById('share-qr');
+      const urlEl = document.getElementById('share-qr-url');
+      if (urlEl) urlEl.textContent = PUBLIC_APP_URL;
+      if (!box || typeof window.QRCode !== 'function') return;
+      box.innerHTML = '';
+      new window.QRCode(box, {
+        text: PUBLIC_APP_URL,
+        width: 168,
+        height: 168,
+        colorDark: '#121710',
+        colorLight: '#FFFFFF',
+        correctLevel: window.QRCode.CorrectLevel.M,
+      });
+      qrRendered = true;
+    }
+
+    document.getElementById('btn-open-share').addEventListener('click', () => {
+      renderShareQR();
+      shareBackdrop.classList.add('open');
+    });
+    document.getElementById('btn-close-share').addEventListener('click', () => shareBackdrop.classList.remove('open'));
+    shareBackdrop.addEventListener('click', (e) => { if (e.target === shareBackdrop) shareBackdrop.classList.remove('open'); });
+
+    document.getElementById('btn-copy-wa').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(shareMsg); showToast('¡Copiado para WhatsApp!'); }
+      catch {
+        const ta = document.createElement('textarea'); ta.value = shareMsg; document.body.appendChild(ta);
+        ta.select(); document.execCommand('copy'); ta.remove();
+        showToast('¡Copiado para WhatsApp!');
+      }
+    });
+    document.getElementById('btn-native-share').addEventListener('click', async () => {
+      if (navigator.share) {
+        try { await navigator.share({ title: 'La 76 · Café, Carros & Estilo', text: shareMsg, url: window.location.href }); }
+        catch {}
+      } else {
+        document.getElementById('btn-copy-wa').click();
+      }
+    });
+
+    // Support URL hash ?step=N or ?share=1 or ?tab=video
+    const qp = new URLSearchParams(window.location.search);
+    const startStep = Number(qp.get('step') || 1) - 1;
+    renderStep(isNaN(startStep) ? 0 : startStep);
+    if (qp.get('tab')) switchTab(qp.get('tab'));
+    if (qp.get('share') === '1') { renderShareQR(); shareBackdrop.classList.add('open'); }
+  })();
+  </script>
+</body>
+</html>
