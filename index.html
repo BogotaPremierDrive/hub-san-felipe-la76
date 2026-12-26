@@ -350,6 +350,75 @@
       padding: 8px 14px; font-size: 0.8rem; font-weight: 700; cursor: pointer; font-family: inherit;
     }
     .pov-btn:hover { background: var(--gold); color: #141A13; }
+
+    /* Plan Híbrido $50M Section */
+    .hybrid-box {
+      background: var(--surface); border: 1px solid rgba(200,162,78,0.38); border-radius: 18px;
+      padding: 24px; box-shadow: 0 22px 54px rgba(0,0,0,0.36); margin-bottom: 22px;
+    }
+    .hybrid-toggles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+    @media (max-width: 860px) { .hybrid-toggles { grid-template-columns: 1fr; } }
+    .hybrid-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 18px; margin-bottom: 18px; }
+    @media (max-width: 960px) { .hybrid-grid { grid-template-columns: 1fr; } }
+    .hybrid-panel {
+      background: linear-gradient(160deg, #1E281C 0%, #151C14 100%);
+      border: 1px solid rgba(200,162,78,0.24); border-radius: 14px; padding: 18px 20px;
+    }
+    .hybrid-panel h3 {
+      font-family: 'Playfair Display', serif; font-size: 1.24rem; color: var(--cream); margin-bottom: 4px;
+    }
+    .hybrid-panel .hp-sub { font-size: 0.9rem; color: var(--muted); margin-bottom: 14px; }
+    .rent-bars { display: grid; gap: 12px; margin-bottom: 14px; }
+    .rb-item { display: grid; gap: 5px; }
+    .rb-head { display: flex; justify-content: space-between; gap: 8px; font-size: 0.94rem; font-weight: 700; }
+    .rb-track { height: 11px; border-radius: 99px; background: rgba(255,255,255,0.08); overflow: hidden; }
+    .rb-fill { height: 100%; border-radius: 99px; transition: width .32s ease; }
+    .rb-note { font-size: 0.84rem; color: #C9C1B2; }
+    .equip-badge {
+      background: rgba(200,162,78,0.12); border: 1px solid rgba(200,162,78,0.38);
+      border-radius: 10px; padding: 10px 13px; font-size: 0.9rem; color: var(--gold-l); line-height: 1.45;
+    }
+    .budget-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 640px) { .budget-grid { grid-template-columns: repeat(2, 1fr); } }
+    .b-tile {
+      background: rgba(13,18,12,0.78); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 11px; padding: 11px 12px;
+    }
+    .b-tile.highlight { border-color: rgba(102,181,106,0.55); background: rgba(45,86,47,0.22); }
+    .b-tile.warn-tile { border-color: rgba(212,163,89,0.55); background: rgba(112,84,36,0.22); }
+    .b-tile.bad-tile { border-color: rgba(223,93,75,0.6); background: rgba(120,42,33,0.22); }
+    .b-tile .bk { font-size: 0.78rem; color: var(--muted); font-weight: 600; margin-bottom: 3px; }
+    .b-tile .bv { font-size: 1.24rem; font-weight: 800; color: var(--cream); }
+    .b-tile .bs { font-size: 0.76rem; color: #C9C1B2; margin-top: 2px; line-height: 1.3; }
+    .eq-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px;
+    }
+    @media (max-width: 700px) { .eq-strip { grid-template-columns: 1fr; } }
+    .eq-pill {
+      background: rgba(16,22,15,0.82); border: 1px solid rgba(200,162,78,0.24);
+      border-radius: 11px; padding: 11px 13px;
+    }
+    .eq-pill .ek { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .eq-pill .ev { font-size: 1.22rem; font-weight: 800; color: var(--gold-l); margin-top: 2px; }
+    .eq-pill .es { font-size: 0.76rem; color: #CBC3B4; margin-top: 2px; }
+    .sura-alert {
+      border-radius: 12px; padding: 13px 16px; font-size: 0.94rem; line-height: 1.5;
+      border-left: 4px solid var(--ok); background: rgba(45,86,47,0.18); color: #E4F2E4;
+    }
+    .sura-alert.warn { border-left-color: var(--warn); background: rgba(112,84,36,0.24); color: #F5E6C8; }
+    .sura-alert.bad { border-left-color: var(--bad); background: rgba(120,42,33,0.28); color: #FADAD5; }
+    .pitch-wrap { margin-top: 20px; }
+    .pitch-wrap h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--gold-l); margin-bottom: 12px; }
+    .pitch-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    @media (max-width: 1024px) { .pitch-steps { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .pitch-steps { grid-template-columns: 1fr; } }
+    .pitch-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px;
+    }
+    .pitch-card .pn { font-size: 0.74rem; letter-spacing: 1.4px; text-transform: uppercase; color: var(--gold); font-weight: 800; margin-bottom: 5px; }
+    .pitch-card h4 { font-size: 1.02rem; color: var(--cream); margin-bottom: 6px; }
+    .pitch-card p { font-size: 0.92rem; color: #DDD6C7; line-height: 1.5; }
+
     footer { text-align: center; padding: 36px 0 48px; color: var(--muted); font-size: 0.8rem; border-top: 1px solid rgba(200,162,78,0.14); }
   </style>
 </head>
@@ -364,6 +433,7 @@
         <a href="#antes-despues">Antes / Después</a>
         <a href="#planos">Planos</a>
         <a href="#renders">Renders</a>
+        <a href="#plan-hibrido">Plan $50M</a>
         <a href="#simulacion">Las Cuentas</a>
         <a href="app_movil.html" style="color:var(--gold-l);border:1px solid rgba(200,162,78,0.45);padding:5px 11px;border-radius:99px;">📱 App Celular</a>
         <a href="#riesgos">Puntos Ciegos</a>
@@ -604,6 +674,78 @@
           <div class="g-card">
             <img src="img/pov_04_pasillo_central_3_carros_y_vitrina.jpg" alt="POV 4: Pasillo central, vitrina Eminencia y oficina al fondo" />
             <div class="cap"><h3>POV ④–⑥ · Pasillo Central, Vitrina Eminencia &amp; Oficina en Cristal</h3><p>Cielo raso 100% plano bajo C2, 3 autos BDP a la izquierda, vitrina de tenis/ropa urbana/joyería + vapor a la derecha y oficina en cristal al fondo.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="plan-hibrido">
+      <div class="wrap">
+        <h2 class="sec-title">Cómo lo hacemos realidad con $50M: nuestro Plan Híbrido</h2>
+        <p class="sec-sub" style="font-size:1.05rem;">Elegimos la fórmula que cuida la caja desde el día 1: <strong>cero deuda fija al arrancar</strong>, <strong>Eminencia Barber Shop aporta el 100% de sus equipos</strong> y el resto de la obra de lujo se paga solo cuando el negocio ya demuestra ventas.</p>
+
+        <div class="hybrid-box">
+          <div class="hybrid-toggles">
+            <div class="calc-group">
+              <label>1. Elige la configuración de la casa ($4.50M base)</label>
+              <div class="seg-btns" id="hyb-opt">
+                <button type="button" class="seg-btn active" data-val="A">Opción A · Casa Completa<small>Barbería $1.10M + Café $1.10M</small></button>
+                <button type="button" class="seg-btn" data-val="B">Opción B · Solo Barbería<small>Barbería $1.25M + Autos resto</small></button>
+              </div>
+            </div>
+            <div class="calc-group">
+              <label>2. Escenario de póliza SURA (arrendamiento)</label>
+              <div class="seg-btns" id="hyb-sura">
+                <button type="button" class="seg-btn active" data-val="STD">SURA estándar<small>Prima anual ~$2.50M</small></button>
+                <button type="button" class="seg-btn" data-val="M2">Si piden 2 meses<small>$9.00M en garantía</small></button>
+                <button type="button" class="seg-btn" data-val="M3">Si piden 3 meses<small>$13.50M en garantía</small></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="hybrid-grid">
+            <div class="hybrid-panel">
+              <h3>Reparto del arriendo ($4.50M / mes)</h3>
+              <p class="hp-sub" id="hyb-rent-sub">Tres marcas bajo el mismo techo, cada una pagando su espacio real.</p>
+              <div class="rent-bars" id="hyb-rent-bars"></div>
+              <div class="equip-badge">
+                <strong>💈 Equipos asegurados en ambos casos:</strong> Eminencia Barber Shop se encarga del 100% de sus sillas, lavacabezas, vapor y herramientas, lo que mantiene baja nuestra obra inicial.
+              </div>
+              <div class="eq-strip" id="hyb-eq-strip"></div>
+            </div>
+
+            <div class="hybrid-panel">
+              <h3>Así se reparten los $50.0M sin ahorcar la caja</h3>
+              <p class="hp-sub">Sin cuotas bancarias desde el mes 1. El Tramo 2 solo se libera tras <strong>2 meses seguidos vendiendo 2+ carros</strong>.</p>
+              <div class="budget-grid" id="hyb-budget-grid"></div>
+              <div class="sura-alert" id="hyb-sura-alert"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pitch-wrap">
+          <h3>Hilo para contar la propuesta (guión de 4 pasos)</h3>
+          <div class="pitch-steps">
+            <div class="pitch-card">
+              <div class="pn">Paso 1 · El lugar</div>
+              <h4>Una esquina que une tres mundos</h4>
+              <p>Calle 76 # 20C-08 conecta el arte de San Felipe con los talleres del 7 de Agosto. 125 m² visibles desde el semáforo y con parqueadero a 60 m.</p>
+            </div>
+            <div class="pitch-card">
+              <div class="pn">Paso 2 · El equipo</div>
+              <h4>Cada marca aporta lo que sabe</h4>
+              <p>En <strong>Casa Completa</strong> Barbería paga $1.10M (con sus equipos), Café $1.10M y Autos $2.30M. Si arrancamos <strong>solo con Barbería</strong>, ella paga $1.25M (con equipos) y Autos $3.25M.</p>
+            </div>
+            <div class="pitch-card">
+              <div class="pn">Paso 3 · Los $50M</div>
+              <h4>Arrancamos livianos y por etapas</h4>
+              <p>Ponemos $16.5M en legal, obra esencial y lanzamiento. Retenemos $8.5M para acabados de lujo y protegemos el resto con póliza SURA y colchón líquido.</p>
+            </div>
+            <div class="pitch-card">
+              <div class="pn">Paso 4 · La regla</div>
+              <h4>Claridad antes de firmar</h4>
+              <p>Subarriendo autorizado por escrito, 45 días de gracia, medidores independientes y meta clara: 1.2 a 1.7 carros para cubrir tu arriendo, y 2.2+ carros con utilidad de barra para respirar tranquilos.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -1024,6 +1166,115 @@
         });
       });
       updateCalc();
+
+      /* ---------- PLAN HÍBRIDO $50M INTERACTIVE ---------- */
+      const hybState = { opt: 'A', sura: 'STD' };
+      const HYB_OPTS = {
+        A: {
+          sub: 'Tres marcas bajo el mismo techo: cada una con su espacio claro y sin cargar el local solo.',
+          bars: [
+            { name: 'BDP (Autos — el resto)', val: 2.30, pct: 51.1, color: '#6DA0BE', note: 'Carril de 3 carros (52 m²) + oficina en cristal (14 m²)' },
+            { name: 'Eminencia Barber Shop', val: 1.10, pct: 24.4, color: '#C88A55', note: '21 m² en cristal · trae el 100% de sus equipos' },
+            { name: 'Origen & Alquimia (Café)', val: 1.10, pct: 24.4, color: '#87BA7E', note: '18 m² al frente · barra curva, métodos y termos' },
+          ],
+          eqRent: '1.2 carros/m',
+          eqRentNote: 'Cubre tus $2.30M de arriendo',
+          eqFull: '3.4 carros/m',
+          eqFullNote: 'Operación $8.8M solo con autos',
+          eqReal: '~2.2 carros/m',
+          eqRealNote: 'Sumando barra, termos y % variable',
+        },
+        B: {
+          sub: 'Arranque con solo aliado barbería: el frente queda libre para café propio o un tercero más adelante.',
+          bars: [
+            { name: 'BDP (Autos + frente — el resto)', val: 3.25, pct: 72.2, color: '#6DA0BE', note: 'Carril de 3 carros + oficina + frente disponible' },
+            { name: 'Eminencia Barber Shop', val: 1.25, pct: 27.8, color: '#C88A55', note: '21 m² en cristal · trae el 100% de sus equipos' },
+          ],
+          eqRent: '1.7 carros/m',
+          eqRentNote: 'Cubre tus $3.25M de arriendo',
+          eqFull: '3.9 carros/m',
+          eqFullNote: 'Operación $8.8M solo con autos',
+          eqReal: '~3.0 carros/m',
+          eqRealNote: 'Con barra ligera propia (+0.45 con IVA)',
+        },
+      };
+      const HYB_SURA = {
+        STD: {
+          label: 'Póliza SURA (estándar)',
+          cost: 2.50,
+          note: 'Prima anual ref. 30%–50% del canon + IVA',
+          cushion: 22.50,
+          eff: 31.00,
+          cls: '',
+          msg: '<strong>✅ Escenario ideal (SURA pura sin depósito):</strong> en Colombia la póliza comercial SURA reemplaza los meses de depósito por una prima anual (~$1.6M a $2.7M). Así te quedan <strong>$22.50M de colchón libre</strong> (y <strong>$31.00M disponibles</strong> mientras el Tramo 2 sigue retenido).',
+        },
+        M2: {
+          label: 'SURA / Garantía 2 meses',
+          cost: 9.00,
+          note: '2 cánones congelados o anticipo',
+          cushion: 16.00,
+          eff: 24.50,
+          cls: 'warn',
+          msg: '<strong>🟡 Si te piden 2 meses ($9.00M):</strong> el colchón libre baja a <strong>$16.00M</strong> (<strong>$24.50M</strong> mientras no liberes el Tramo 2). Confirma con el propietario si es prima o depósito reembolsable; si no es negociable, mantén preaprobado un cupo rotativo sin usar.',
+        },
+        M3: {
+          label: 'SURA / Garantía 3 meses',
+          cost: 13.50,
+          note: '3 cánones congelados o anticipo',
+          cushion: 11.50,
+          eff: 20.00,
+          cls: 'bad',
+          msg: '<strong>🔴 Alerta si te piden 3 meses ($13.50M):</strong> el colchón libre cae a <strong>$11.50M</strong> (<strong>$20.00M</strong> con Tramo 2 retenido), demasiado justo para un arranque lento. Negocia <strong>SURA pura sin depósito</strong> y ten aprobado el <strong>cupo rotativo de $12M sin usar</strong> antes de firmar.',
+        },
+      };
+
+      function renderHybrid() {
+        const o = HYB_OPTS[hybState.opt];
+        const s = HYB_SURA[hybState.sura];
+        document.getElementById('hyb-rent-sub').textContent = o.sub;
+        document.getElementById('hyb-rent-bars').innerHTML = o.bars.map(b => `
+          <div class="rb-item">
+            <div class="rb-head">
+              <span>${b.name}</span>
+              <span style="color:${b.color};">$${b.val.toFixed(2)}M (${b.pct}%)</span>
+            </div>
+            <div class="rb-track"><div class="rb-fill" style="width:${b.pct}%;background:${b.color};"></div></div>
+            <span class="rb-note">${b.note}</span>
+          </div>
+        `).join('');
+
+        document.getElementById('hyb-eq-strip').innerHTML = `
+          <div class="eq-pill"><div class="ek">Solo tu arriendo</div><div class="ev">${o.eqRent}</div><div class="es">${o.eqRentNote}</div></div>
+          <div class="eq-pill"><div class="ek">Casa completa (sin extras)</div><div class="ev">${o.eqFull}</div><div class="es">${o.eqFullNote}</div></div>
+          <div class="eq-pill"><div class="ek">Meta real con café</div><div class="ev">${o.eqReal}</div><div class="es">${o.eqRealNote}</div></div>
+        `;
+
+        const cCls = s.cls === 'bad' ? 'bad-tile' : s.cls === 'warn' ? 'warn-tile' : 'highlight';
+        document.getElementById('hyb-budget-grid').innerHTML = `
+          <div class="b-tile"><div class="bk">Legal y SINUPOT</div><div class="bv">$1.50M</div><div class="bs">Validación previa</div></div>
+          <div class="b-tile"><div class="bk">Obra Tramo 1</div><div class="bv">$13.00M</div><div class="bs">Sin equipos barbería</div></div>
+          <div class="b-tile"><div class="bk">Lanzamiento</div><div class="bv">$2.00M</div><div class="bs">Pauta inicial carros</div></div>
+          <div class="b-tile ${s.cls === 'bad' ? 'bad-tile' : s.cls === 'warn' ? 'warn-tile' : ''}"><div class="bk">${s.label}</div><div class="bv">$${s.cost.toFixed(2)}M</div><div class="bs">${s.note}</div></div>
+          <div class="b-tile"><div class="bk">Tramo 2 retenido</div><div class="bv">$8.50M</div><div class="bs">Solo al cumplir hito</div></div>
+          <div class="b-tile ${cCls}"><div class="bk">Colchón libre</div><div class="bv">$${s.cushion.toFixed(2)}M</div><div class="bs">$${s.eff.toFixed(2)}M con Tramo 2</div></div>
+        `;
+        const alertEl = document.getElementById('hyb-sura-alert');
+        alertEl.className = 'sura-alert' + (s.cls ? ' ' + s.cls : '');
+        alertEl.innerHTML = s.msg + ' <span style="display:block;margin-top:6px;font-size:0.86rem;opacity:0.9;">Nota IVA: si el propietario suma 19% al arriendo (+$855k/mes), agrega +0.45 carros/mes al equilibrio. Base: $1.92M neto/carro (comisión 3.2%).</span>';
+      }
+
+      [['hyb-opt', 'opt'], ['hyb-sura', 'sura']].forEach(([elId, key]) => {
+        const grp = document.getElementById(elId);
+        if (!grp) return;
+        grp.addEventListener('click', e => {
+          const btn = e.target.closest('.seg-btn');
+          if (!btn) return;
+          hybState[key] = btn.dataset.val;
+          grp.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+          renderHybrid();
+        });
+      });
+      renderHybrid();
 
       const els = ['f-ally', 'f-cars', 'f-comm', 'f-cost', 'f-verd'].map(id => document.getElementById(id));
       function render() {

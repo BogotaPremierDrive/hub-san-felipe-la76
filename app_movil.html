@@ -396,9 +396,9 @@
             <div class="chips" id="step-chips"></div>
             <div class="split-box" id="split-box" style="display:none;">
               <div class="split-tabs" id="split-tabs">
-                <button type="button" data-split="justa" class="active">⭐ Justa</button>
-                <button type="button" data-split="m2">Por m²</button>
-                <button type="button" data-split="comun">Ofic. común</button>
+                <button type="button" data-split="planA" class="active">⭐ 3 Marcas</button>
+                <button type="button" data-split="planB">💈 Solo Barbería</button>
+                <button type="button" data-split="m2">📐 Por m²</button>
               </div>
               <div id="split-bars"></div>
             </div>
@@ -532,33 +532,32 @@
         contain: true,
         isSplit: true,
         title: 'Así nos repartimos la casa',
-        text: '125 m² en equipo sobre un arriendo base de $4.5M/mes. Toca cada fórmula para ver el aporte justo:',
-        chips: ['⚡ Luz 40/35/25', '💧 Agua 45/40/15'],
+        text: 'Plan Híbrido de $50M sobre arriendo base de $4.5M/mes. Toca cada opción:',
+        chips: ['💈 Barbería trae equipos', '🛡️ Póliza SURA', '💼 $50M por etapas'],
       },
     ];
 
     const SPLITS = {
-      justa: [
-        { name: 'BDP (3 carros + oficina)', pct: 55, val: '$2.48M', color: 'var(--bdp)' },
-        { name: 'Eminencia Barber Shop', pct: 23, val: '$1.04M', color: 'var(--emi)' },
-        { name: 'Origen & Alquimia (frente)', pct: 22, val: '$0.99M', color: 'var(--ori)' },
+      planA: [
+        { name: 'BDP (Autos — el resto)', pct: 51.1, val: '$2.30M', color: 'var(--bdp)' },
+        { name: 'Eminencia Barber Shop', pct: 24.4, val: '$1.10M', color: 'var(--emi)' },
+        { name: 'Origen & Alquimia (Café)', pct: 24.4, val: '$1.10M', color: 'var(--ori)' },
+      ],
+      planB: [
+        { name: 'BDP (Autos + frente)', pct: 72.2, val: '$3.25M', color: 'var(--bdp)' },
+        { name: 'Eminencia Barber Shop', pct: 27.8, val: '$1.25M', color: 'var(--emi)' },
       ],
       m2: [
         { name: 'BDP (62.5 m²)', pct: 61.5, val: '$2.77M', color: 'var(--bdp)' },
         { name: 'Eminencia (21.0 m²)', pct: 20.5, val: '$0.92M', color: 'var(--emi)' },
         { name: 'Origen & Alquimia (18.0 m²)', pct: 18, val: '$0.81M', color: 'var(--ori)' },
       ],
-      comun: [
-        { name: 'BDP (carril 52 m²)', pct: 50, val: '$2.25M', color: 'var(--bdp)' },
-        { name: 'Eminencia Barber Shop', pct: 25, val: '$1.13M', color: 'var(--emi)' },
-        { name: 'Origen & Alquimia', pct: 25, val: '$1.13M', color: 'var(--ori)' },
-      ],
     };
 
     const barsEl = document.getElementById('story-bars');
     barsEl.innerHTML = STEPS.map((_, i) => `<button type="button" data-step="${i}" aria-label="Ir al paso ${i + 1}"></button>`).join('');
 
-    let idx = 0, altToggle = false, curSplit = 'justa';
+    let idx = 0, altToggle = false, curSplit = 'planA';
     const heroMedia = document.getElementById('hero-media');
     const stepImg = document.getElementById('step-img');
     const stepBadge = document.getElementById('step-badge');
